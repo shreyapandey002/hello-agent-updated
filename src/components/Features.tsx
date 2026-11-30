@@ -1,3 +1,4 @@
+import ReplyHeadline from './ReplyHeadline';
 import { FEATURES_LIST } from '../data';
 import {
   Mail,
@@ -17,14 +18,11 @@ import {
   Workflow,
   Send
 } from 'lucide-react';
-import { useTheme } from '../ThemeContext';
 
 export default function Features() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   const getIcon = (idx: number) => {
-    const size = 'h-4 w-4 text-blue-600';
+    const size = 'h-4 w-4 text-[color:var(--action)]';
     switch (idx) {
       case 0: return <Mail className={size} />;
       case 1: return <Zap className={size} />;
@@ -49,64 +47,38 @@ export default function Features() {
   };
 
   return (
-    <section id="features" className={`py-12 md:py-16 lg:py-24 border-t overflow-hidden transition-colors duration-300 ${
-      isDark ? 'bg-slate-950 border-slate-900 text-white' : 'bg-white border-slate-200/60 text-slate-800'
-    }`}>
-      {isDark && (
-        <div className="absolute top-1/2 right-1/4 w-[500px] h-[300px] bg-cyan-600/5 rounded-full blur-[140px] pointer-events-none" />
-      )}
-      
-      <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6 space-y-16 relative z-10">
-        
+    <section id="features" className="py-(--space-7) md:py-(--space-8) lg:py-(--space-9) border-t overflow-hidden transition-colors duration-150 bg-[color:var(--surface-raised)] border-[color:var(--line)] text-[color:var(--ink)]">
+
+      <div className="mx-auto w-full max-w-(--container-max) px-(--space-4) md:px-(--space-5) space-y-(--space-8) relative z-10">
+
         {/* Header copy */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest font-mono border ${
-            isDark 
-              ? 'bg-cyan-950/80 border-cyan-500/30 text-cyan-400' 
-              : 'bg-slate-100 border-slate-200 text-slate-600'
-          }`}>
-            ENGINEERED CAPABILITIES
-          </div>
-          <h2 className={`font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight transition-colors duration-300 ${
-            isDark ? 'text-white' : 'text-slate-900'
-          }`}>
-            Built for email-native agent operations.
-          </h2>
-          <p className={`text-sm sm:text-base leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+        <div className="text-center max-w-3xl mx-auto space-y-(--space-4)">
+          <ReplyHeadline>what happens after I hit send?</ReplyHeadline>
+          <p className="text-sm sm:text-base leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">
             Every technical capability needed to securely capture inbound, parse parameters, query state, update systems, and dispatch complete threads.
           </p>
         </div>
 
         {/* Feature Bento Grid */}
-        <div 
-          className="grid gap-6 w-full max-w-[1200px] mx-auto"
-          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}
+        <div
+          className="grid gap-(--space-5) w-full max-w-(--container-max) mx-auto"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}
         >
           {FEATURES_LIST.map((feat, idx) => (
             <div
               key={idx}
               id={`feature-item-${idx}`}
-              className={`p-6 rounded-2xl border transition-all duration-300 group flex gap-4 items-start ${
-                isDark 
-                  ? 'bg-slate-900/10 border-slate-900 hover:border-slate-800 hover:bg-slate-900/30' 
-                  : 'bg-slate-50 border-slate-200 hover:bg-slate-100/50 hover:border-slate-300 hover:shadow-2xs'
-              }`}
+              className="ha-card p-(--space-5) rounded-(--radius-md) border transition-all duration-150 group flex gap-(--space-4) items-start bg-[color:var(--surface-raised)] border-[color:var(--line)] hover:border-[color:var(--line)] hover:bg-[color:var(--surface-raised)]"
             >
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
-                isDark ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200 shadow-2xs'
-              }`}>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius-md) border transition-colors bg-[color:var(--surface-raised)] border-[color:var(--line)]">
                 {getIcon(idx)}
               </div>
-              
+
               <div className="space-y-1.5">
-                <h3 className={`text-sm font-bold transition-colors ${
-                  isDark ? 'text-white group-hover:text-blue-400' : 'text-slate-900 group-hover:text-blue-600'
-                }`}>
+                <h3 className="text-sm font-bold transition-colors text-[color:var(--ink)] group-hover:text-[color:var(--action)]">
                   {feat.title}
                 </h3>
-                <p className={`text-xs sm:text-sm leading-relaxed transition-colors duration-300 ${
-                  isDark ? 'text-slate-400' : 'text-slate-600'
-                }`}>
+                <p className="text-xs sm:text-sm leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">
                   {feat.desc}
                 </p>
               </div>

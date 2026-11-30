@@ -1,9 +1,7 @@
+import ReplyHeadline from './ReplyHeadline';
 import { Mail, Server, Cpu, KeyRound, Workflow, Send, Users, ShieldCheck, Check, X } from 'lucide-react';
-import { useTheme } from '../ThemeContext';
 
 export default function SecurityComparisonArchitecture() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   const comparisonData = [
     {
@@ -88,71 +86,47 @@ export default function SecurityComparisonArchitecture() {
   ];
 
   return (
-    <div id="security-control" className={`divide-y transition-colors duration-300 ${
-      isDark ? 'divide-slate-900 bg-slate-950 text-white' : 'divide-slate-200 bg-white text-slate-800'
-    }`}>
-      
+    <div id="security-control" className="divide-y transition-colors duration-300 divide-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
+
       {/* 1. Product Architecture Section */}
       <section id="architecture-section" className="py-12 md:py-16 lg:py-24 relative overflow-hidden">
-        {isDark && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
-        )}
-        
-        <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6 space-y-16 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest font-mono border ${
-              isDark 
-                ? 'bg-blue-950/80 border-blue-500/30 text-blue-400' 
-                : 'bg-blue-50 border-blue-200 text-blue-600'
-            }`}>
-              ARCHITECTURE SCHEMATIC
-            </div>
-            <h2 className={`font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight transition-colors duration-300 ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-              Pluggable today. Built for agent-led work.
-            </h2>
-            <p className={`text-sm sm:text-base leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+
+        <div className="mx-auto w-full max-w-(--container-max) px-(--space-4) md:px-(--space-5) space-y-(--space-8) relative z-10">
+
+          <div className="text-center max-w-3xl mx-auto space-y-(--space-4)">
+            <ReplyHeadline>how do we start with one workflow?</ReplyHeadline>
+            <p className="text-sm sm:text-base leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">
               Start with one workflow. Add more agents, more tools, and more connected systems as the operating model grows.
             </p>
           </div>
 
           {/* Connected Pipeline visual */}
-          <div className={`w-full max-w-[1200px] mx-auto rounded-3xl border p-6 md:p-8 transition-colors duration-300 ${
-            isDark ? 'border-slate-900 bg-slate-950/40 shadow-[0_0_50px_rgba(0,0,0,0.5)]' : 'border-slate-200 bg-[#f9fafb] shadow-xs'
-          }`}>
+          <div className="w-full max-w-(--container-max) mx-auto rounded-(--radius-lg) border p-(--space-5) md:p-(--space-6) transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)]">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 relative">
               {archNodes.map((node, idx) => {
                 const Icon = node.icon;
                 return (
                   <div
                     key={idx}
-                    className={`relative flex flex-col items-center text-center p-4 rounded-xl border transition-all duration-300 group ${
-                      isDark 
-                        ? 'border-slate-850 bg-slate-900/10 hover:border-slate-700 text-slate-300' 
-                        : 'border-slate-200 bg-white hover:border-slate-350 text-slate-600 shadow-3xs'
-                    }`}
+                    className="relative flex flex-col items-center text-center p-(--space-4) rounded-(--radius-md) border transition-all duration-150 group border-[color:var(--line)] bg-[color:var(--surface-raised)] hover:border-[color:var(--line)] text-[color:var(--ink-muted)]"
                   >
-                    <div className={`h-10 w-10 rounded-lg border flex items-center justify-center mb-3 group-hover:scale-105 transition-transform ${
-                      isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
-                    }`}>
-                      <Icon className="h-5 w-5 text-blue-600" />
+                    <div className="h-10 w-10 rounded-(--radius-sm) border flex items-center justify-center mb-(--space-3) transition-transform bg-[color:var(--surface-100)] border-[color:var(--line)]">
+                      <Icon className="h-5 w-5 text-[color:var(--action)]" />
                     </div>
-                    <h4 className={`text-xs font-bold font-mono mb-1 leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>{node.title}</h4>
-                    <p className="text-[10px] text-slate-400 font-mono leading-tight">{node.desc}</p>
+                    <h4 className="text-xs font-bold font-mono mb-(--space-1) leading-tight text-[color:var(--ink)]">{node.title}</h4>
+                    <p className="text-[10px] text-[color:var(--ink-muted)] font-mono leading-tight">{node.desc}</p>
 
                     {/* Connecting pipes */}
                     {idx < archNodes.length - 1 && (
-                      <div className="hidden lg:block absolute top-[30px] -right-3 w-6 h-[2px] bg-blue-600/20 pointer-events-none" />
+                      <div className="hidden lg:block absolute top-[30px] -right-3 w-6 h-[2px] bg-[color:var(--routed-tint)] pointer-events-none" />
                     )}
                   </div>
                 );
               })}
             </div>
 
-            <div className={`mt-8 pt-6 border-t text-center ${isDark ? 'border-slate-900' : 'border-slate-200/80'}`}>
-              <span className="font-mono text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest">
+            <div className="mt-(--space-6) pt-(--space-5) border-t text-center border-[color:var(--line)]">
+              <span className="font-mono text-[10px] sm:text-xs text-[color:var(--ink-muted)]">
                 AUTOMATED INBOUND TO OUTBOUND PIPELINE IS SECURELY SEGREGATED
               </span>
             </div>
@@ -163,58 +137,40 @@ export default function SecurityComparisonArchitecture() {
 
       {/* 2. Comparison Section */}
       <section id="comparison-section" className="py-12 md:py-16 lg:py-24 relative overflow-hidden">
-        {isDark && (
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
-        )}
-        
-        <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6 space-y-16 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest font-mono border ${
-              isDark 
-                ? 'bg-blue-950/80 border-blue-500/30 text-blue-400' 
-                : 'bg-blue-50 border-blue-200 text-blue-600'
-            }`}>
-              THE STRUCTURAL DIFFERENCE
-            </div>
-            <h2 className={`font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight transition-colors duration-300 ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-              Chatbots wait. Hello Agent works.
-            </h2>
-            <p className={`text-sm sm:text-base leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+
+        <div className="mx-auto w-full max-w-(--container-max) px-(--space-4) md:px-(--space-5) space-y-(--space-8) relative z-10">
+
+          <div className="text-center max-w-3xl mx-auto space-y-(--space-4)">
+            <ReplyHeadline>how does it compare?</ReplyHeadline>
+            <p className="text-sm sm:text-base leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">
               Why bind your operations inside rigid chat portals when you can let work execute asynchronously where requests naturally arrive?
             </p>
           </div>
 
           {/* Comparison Table */}
-          <div className={`w-full max-w-[1200px] mx-auto overflow-hidden rounded-2xl border transition-colors duration-300 ${
-            isDark ? 'border-slate-900 bg-slate-950/80 shadow-xl' : 'border-slate-200 bg-white shadow-xs'
-          }`}>
+          <div className="w-full max-w-(--container-max) mx-auto overflow-hidden rounded-(--radius-md) border transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-raised)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs sm:text-sm font-sans">
                 <thead>
-                  <tr className={`border-b uppercase tracking-wider font-mono text-[10px] ${
-                    isDark ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'
-                  }`}>
+                  <tr className="border-b font-mono text-[10px] bg-[color:var(--surface-raised)] border-[color:var(--line)] text-[color:var(--ink-muted)]">
                     <th className="p-4 sm:p-5 font-bold w-1/4">Process Feature</th>
-                    <th className={`p-4 sm:p-5 font-bold w-3/8 ${isDark ? 'border-r border-slate-850' : 'border-r border-slate-150'}`}>Chatbot-style AI</th>
-                    <th className="p-4 sm:p-5 font-bold text-blue-600">Hello Agent</th>
+                    <th className="p-4 sm:p-5 font-bold w-3/8 border-r border-[color:var(--line)]">Chatbot-style AI</th>
+                    <th className="p-(--space-4) sm:p-(--space-5) font-bold text-[color:var(--action)]">Hello Agent</th>
                   </tr>
                 </thead>
-                <tbody className={`divide-y text-slate-600 transition-colors ${isDark ? 'divide-slate-900 text-slate-300' : 'divide-slate-150'}`}>
+                <tbody className="divide-y text-[color:var(--ink-muted)] transition-colors divide-[color:var(--line)] text-[color:var(--ink-muted)]">
                   {comparisonData.map((row, idx) => (
-                    <tr key={idx} className={`transition-colors ${isDark ? 'hover:bg-slate-900/40' : 'hover:bg-slate-50/50'}`}>
-                      <td className={`p-4 sm:p-5 font-bold font-display ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{row.feature}</td>
-                      <td className={`p-4 sm:p-5 text-slate-400 font-medium ${isDark ? 'border-r border-slate-900' : 'border-r border-slate-150'}`}>
+                    <tr key={idx} className="transition-colors hover:bg-[color:var(--surface-raised)]">
+                      <td className="p-(--space-4) sm:p-(--space-5) font-bold font-display text-[color:var(--ink)]">{row.feature}</td>
+                      <td className="p-(--space-4) sm:p-(--space-5) text-[color:var(--ink-muted)] font-medium border-r border-[color:var(--line)]">
                         <div className="flex items-start gap-2">
-                          <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                          <X className="h-4 w-4 text-[color:var(--blocked)] shrink-0 mt-0.5" />
                           <span>{row.chatbot}</span>
                         </div>
                       </td>
-                      <td className={`p-4 sm:p-5 font-semibold ${isDark ? 'text-white bg-blue-950/10' : 'text-slate-900 bg-blue-50/10'}`}>
+                      <td className="p-4 sm:p-5 font-semibold text-[color:var(--ink)] bg-[color:var(--routed-tint)]">
                         <div className="flex items-start gap-2">
-                          <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                          <Check className="h-4 w-4 text-[color:var(--done)] shrink-0 mt-0.5" />
                           <span>{row.helloAgent}</span>
                         </div>
                       </td>
@@ -229,62 +185,44 @@ export default function SecurityComparisonArchitecture() {
       </section>
 
       {/* 3. Security & Control Section */}
-      <section id="security-control-matrix" className="py-12 md:py-16 lg:py-24 relative overflow-hidden">
-        {isDark && (
-          <div className="absolute top-0 left-1/4 w-[450px] h-[350px] bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
-        )}
-        
-        <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6 space-y-16 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest font-mono border ${
-              isDark 
-                ? 'bg-blue-950/80 border-blue-500/30 text-blue-400' 
-                : 'bg-blue-50 border-blue-200 text-blue-600'
-            }`}>
-              OPERATIONAL GUARANTEES
-            </div>
-            <h2 className={`font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight transition-colors duration-300 ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-              Autonomous does not mean uncontrolled.
-            </h2>
-            <p className={`text-sm sm:text-base leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+      <section id="security-control-matrix" data-theme="ink" className="ha-on-brand site-trust-panel py-12 md:py-16 lg:py-24 relative overflow-hidden">
+
+        <div className="mx-auto w-full max-w-(--container-max) px-(--space-4) md:px-(--space-5) space-y-(--space-8) relative z-10">
+
+          <div className="text-center max-w-3xl mx-auto space-y-(--space-4)">
+            <ReplyHeadline>who signs off on what agents do?</ReplyHeadline>
+            <p className="text-sm sm:text-base leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">
               Hello Agent can be configured with scoped instructions, allowed actions, connected systems, manager visibility, and workflow boundaries. Agents operate within the rules defined for their business function.
             </p>
+            <div className="ha-policy ha-policy--approve site-kit-example">
+              <span className="ha-status ha-status--waiting ha-status--pill">Needs approval</span>
+              <p className="ha-policy__title">Refund of ?24,000 needs approval.</p>
+              <p className="ha-policy__body">The amount exceeds the configured refund limit.</p>
+              <p className="ha-policy__evidence">Example policy decision</p>
+            </div>
           </div>
 
           {/* Scoped security points matrix */}
-          <div 
-            className="grid gap-6 w-full max-w-[1200px] mx-auto"
-            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}
+          <div
+            className="grid gap-(--space-5) w-full max-w-(--container-max) mx-auto"
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}
           >
             {trustPoints.map((point, idx) => (
               <div
                 key={idx}
                 id={`trust-point-${idx}`}
-                className={`p-6 rounded-2xl border transition-all duration-300 space-y-3 ${
-                  isDark 
-                    ? 'border-slate-900 bg-slate-900/20 hover:border-blue-500/20 hover:bg-slate-900/30' 
-                    : 'border-slate-200 bg-slate-50/60 hover:border-blue-400/30 hover:bg-slate-100/30 hover:shadow-2xs'
-                }`}
+                className="ha-card p-(--space-5) rounded-(--radius-md) border transition-all duration-150 space-y-(--space-3) border-[color:var(--line)] bg-[color:var(--surface-raised)] hover:border-[color:var(--action)] hover:bg-[color:var(--surface-raised)]"
               >
-                <div className={`h-8 w-8 rounded-lg border flex items-center justify-center text-blue-600 transition-colors ${
-                  isDark ? 'bg-slate-950 border-slate-900' : 'bg-white border-slate-200 shadow-2xs'
-                }`}>
+                <div className="h-8 w-8 rounded-(--radius-sm) border flex items-center justify-center text-[color:var(--action)] transition-colors bg-[color:var(--surface-raised)] border-[color:var(--line)]">
                   <ShieldCheck className="h-4.5 w-4.5" />
                 </div>
-                <h3 className={`font-display text-base font-bold transition-colors ${isDark ? 'text-white' : 'text-slate-900'}`}>{point.title}</h3>
-                <p className={`text-xs sm:text-sm leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{point.desc}</p>
+                <h3 className="font-display text-base font-bold transition-colors text-[color:var(--ink)]">{point.title}</h3>
+                <p className="text-xs sm:text-sm leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">{point.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="text-center">
-            <p className="font-mono text-xs text-slate-400 tracking-wider">
-              🛡️ AUDIT-READY OPERATION LOGS ARE PERSISTED FOR CONTINUOUS VERIFICATION
-            </p>
-          </div>
+
 
         </div>
       </section>

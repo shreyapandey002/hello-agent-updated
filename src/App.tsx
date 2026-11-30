@@ -13,12 +13,9 @@ import SecurityComparisonArchitecture from './components/SecurityComparisonArchi
 import PricingFaqCTA from './components/PricingFaqCTA';
 import Footer from './components/Footer';
 import DemoModal from './components/DemoModal';
-import { useTheme } from './ThemeContext';
 
 function MainAppContent() {
   const [demoModalOpen, setDemoModalOpen] = useState(false);
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -31,7 +28,7 @@ function MainAppContent() {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
       });
     }
   };
@@ -39,11 +36,7 @@ function MainAppContent() {
   return (
     <div
       id="hello-agent-marketing-root"
-      className={`min-h-screen font-sans antialiased transition-colors duration-300 ${
-        isDark
-          ? 'bg-slate-950 text-slate-100 selection:bg-blue-500/10 selection:text-blue-400'
-          : 'bg-[#fafafa] text-slate-800 selection:bg-blue-500/10 selection:text-blue-600'
-      }`}
+      className="site-root"
     >
       {/* 1. Global Navigation Bar */}
       <Navbar onBookDemo={() => setDemoModalOpen(true)} />

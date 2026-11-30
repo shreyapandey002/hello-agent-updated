@@ -1,11 +1,9 @@
+import ReplyHeadline from './ReplyHeadline';
 import { useState } from 'react';
 import { Network, Server, Cpu, Layers, MessageSquare, LineChart, Mail, ArrowRight, Sparkles } from 'lucide-react';
-import { useTheme } from '../ThemeContext';
 
 export default function HowItWorks() {
   const [activeChainStep, setActiveChainStep] = useState(0);
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   const chainSteps = [
     { label: 'Customer Emails Ops Agent', detail: 'Inbound shipment check' },
@@ -25,65 +23,53 @@ export default function HowItWorks() {
   ];
 
   return (
-    <div id="multi-agent-operating-layer" className={`divide-y transition-colors duration-300 ${
-      isDark ? 'divide-slate-900 bg-slate-950 text-white' : 'divide-slate-200/80 bg-white text-slate-800'
-    }`}>
-      
+    <div id="multi-agent-operating-layer" className="divide-y transition-colors duration-300 divide-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
+
       {/* 1. Multi-Agent Section */}
-      <section id="multi-agent" className="py-12 md:py-16 lg:py-24 relative overflow-hidden">
-        {isDark && (
-          <div className="absolute top-0 left-1/4 w-[400px] h-[300px] bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
-        )}
-        
-        <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6 space-y-16 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest font-mono border ${
-              isDark 
-                ? 'bg-blue-950/80 border-blue-500/30 text-blue-400' 
-                : 'bg-blue-50 border-blue-200 text-blue-600'
-            }`}>
-              COLLABORATIVE NETWORKS
-            </div>
-            <h2 className={`font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight transition-colors duration-300 ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-              Build teams of agents, not just one inbox.
-            </h2>
-            <p className={`text-sm sm:text-base leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+      <section id="multi-agent" className="site-route-panel py-12 md:py-16 lg:py-24 relative overflow-hidden">
+
+        <div className="mx-auto w-full max-w-(--container-max) px-(--space-4) md:px-(--space-5) space-y-(--space-8) relative z-10">
+
+          <div className="text-center max-w-3xl mx-auto space-y-(--space-4)">
+            <ReplyHeadline>which agent should answer?</ReplyHeadline>
+            <p className="text-sm sm:text-base leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">
               Hello Agent supports multi-agent setups where different agents own different workflows and coordinate across email-driven tasks. Complex work does not need one giant agent. It can be handled by a network of specialised agents.
             </p>
+            <div className="ha-route site-kit-example">
+              <span className="ha-route__meta">Example route</span>
+              <div className="ha-route__trail">
+                <span className="ha-address">info@acme.helloagent.email</span>
+                <span className="ha-status ha-status--routed ha-status--pill">Routed to Sales</span>
+              </div>
+              <p className="ha-route__why">The request asks for a quote for 40 seats.</p>
+            </div>
           </div>
 
           {/* Collaborative Network Graphic & Chain simulator */}
-          <div 
-            className="grid gap-6 md:gap-8 w-full max-w-[1200px] mx-auto items-stretch"
-            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}
+          <div
+            className="grid gap-(--space-5) md:gap-(--space-6) w-full max-w-(--container-max) mx-auto items-stretch"
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}
           >
-            
+
             {/* Left: Central Orchestration Hub Graphic */}
-            <div className={`rounded-2xl border p-6 md:p-8 relative flex flex-col justify-between transition-colors duration-300 ${
-              isDark 
-                ? 'border-slate-900 bg-slate-950/80 shadow-[0_0_50px_rgba(0,0,0,0.6)]' 
-                : 'border-slate-200 bg-[#f9fafb] shadow-xs'
-            }`}>
-              
-              <div className={`flex items-center justify-between border-b pb-3 transition-colors duration-300 ${isDark ? 'border-slate-900' : 'border-slate-200/80'}`}>
-                <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Orchestration Mesh Diagram</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+            <div className="rounded-(--radius-md) border p-(--space-5) md:p-(--space-6) relative flex flex-col justify-between transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)]">
+
+              <div className="flex items-center justify-between border-b pb-(--space-3) transition-colors duration-150 border-[color:var(--line)]">
+                <span className="text-[10px] font-mono text-[color:var(--ink-muted)]">Orchestration Mesh Diagram</span>
+                <span className="h-1.5 w-1.5 rounded-(--radius-full) bg-[color:var(--routed-tint)]" />
               </div>
 
               {/* Hub Visual */}
               <div className="relative py-8 flex items-center justify-center min-h-[260px]">
-                
+
                 {/* Orbital lines */}
-                <div className={`absolute w-56 h-56 border rounded-full ${isDark ? 'border-slate-900' : 'border-slate-200'}`} />
-                <div className={`absolute w-40 h-40 border border-dashed rounded-full ${isDark ? 'border-slate-800' : 'border-slate-200'}`} />
+                <div className="absolute w-56 h-56 border rounded-(--radius-full) border-[color:var(--line)]" />
+                <div className="absolute w-40 h-40 border border-dashed rounded-(--radius-full) border-[color:var(--line)]" />
 
                 {/* Central Orchestrator Hub */}
-                <div className="relative z-10 h-16 w-16 rounded-2xl bg-blue-600 border border-blue-500 flex items-center justify-center shadow-md hover:scale-105 transition-transform duration-300">
-                  <Network className="h-7 w-7 text-white" />
-                  <span className="absolute -bottom-6 text-[9px] font-mono font-bold text-blue-600 uppercase tracking-widest">Mesh Hub</span>
+                <div className="relative z-10 h-16 w-16 rounded-(--radius-md) bg-[color:var(--routed-tint)] border border-[color:var(--action)] flex items-center justify-center transition-transform duration-150">
+                  <Network className="h-7 w-7 text-[color:var(--ink)]" />
+                  <span className="absolute -bottom-6 text-[9px] font-mono font-bold text-[color:var(--action)]">Mesh Hub</span>
                 </div>
 
                 {/* Surrounding Node Agents */}
@@ -101,36 +87,30 @@ export default function HowItWorks() {
                       key={idx}
                       className={`absolute ${node.pos} flex flex-col items-center group`}
                     >
-                      <div className={`h-10 w-10 rounded-xl border flex items-center justify-center transition-all duration-300 ${
-                        isDark 
-                          ? 'bg-slate-900 border-slate-800 group-hover:border-blue-500/40 text-slate-300' 
-                          : 'bg-white border-slate-200 group-hover:border-blue-500/60 text-slate-600 shadow-2xs'
-                      }`}>
-                        <Icon className="h-4.5 w-4.5 text-blue-600" />
+                      <div className="h-10 w-10 rounded-(--radius-md) border flex items-center justify-center transition-all duration-150 bg-[color:var(--surface-raised)] border-[color:var(--line)] group-hover:border-[color:var(--action)] text-[color:var(--ink-muted)]">
+                        <Icon className="h-4.5 w-4.5 text-[color:var(--action)]" />
                       </div>
-                      <span className={`text-[9px] font-mono mt-1 uppercase tracking-wider group-hover:text-blue-600 transition-colors ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{node.label}</span>
+                      <span className="text-[9px] font-mono mt-(--space-1) group-hover:text-[color:var(--action)] transition-colors text-[color:var(--ink-muted)]">{node.label}</span>
                     </div>
                   );
                 })}
               </div>
 
               {/* Subtitle */}
-              <p className="text-center text-xs text-slate-400 font-mono mt-4">
+              <p className="text-center text-xs text-[color:var(--ink-muted)] font-mono mt-(--space-4)">
                 SPECIALIZED NODES COOPERATING ON COMPLEX INBOUND DATAFLOWS
               </p>
             </div>
 
             {/* Right: Example Interactive Chain Workflow */}
-            <div className={`rounded-2xl border p-6 flex flex-col justify-between transition-colors duration-300 ${
-              isDark ? 'border-slate-900 bg-slate-900/10' : 'border-slate-200 bg-slate-50/50'
-            }`}>
-              
+            <div className="rounded-(--radius-md) border p-(--space-5) flex flex-col justify-between transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-raised)]">
+
               <div className="space-y-4">
-                <div className={`flex items-center justify-between border-b pb-2 transition-colors duration-300 ${isDark ? 'border-slate-800' : 'border-slate-200/80'}`}>
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Workflow Chain</span>
+                <div className="flex items-center justify-between border-b pb-(--space-2) transition-colors duration-150 border-[color:var(--line)]">
+                  <span className="text-[10px] font-mono text-[color:var(--ink-muted)]">Workflow Chain</span>
                   <button
                     onClick={() => setActiveChainStep((prev) => (prev + 1) % chainSteps.length)}
-                    className="flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-700 font-mono cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs text-[color:var(--action)] hover:text-[color:var(--action)] font-mono cursor-pointer"
                   >
                     <span>Next Step</span>
                     <ArrowRight className="h-3 w-3" />
@@ -149,22 +129,20 @@ export default function HowItWorks() {
                           isActive ? 'opacity-100 scale-[1.01]' : isPassed ? 'opacity-50' : 'opacity-25'
                         }`}
                       >
-                        <div className={`h-6 w-6 rounded-full font-mono text-[10px] font-bold flex items-center justify-center border shrink-0 mt-0.5 ${
+                        <div className={`h-6 w-6 rounded-(--radius-full) font-mono text-[10px] font-bold flex items-center justify-center border shrink-0 mt-0.5 ${
                           isActive
-                            ? 'bg-blue-600 text-white border-transparent'
+                            ? 'bg-[color:var(--action)] text-[color:var(--on-action)] border-transparent'
                             : isPassed
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                            : isDark
-                              ? 'bg-slate-900 text-slate-600 border-slate-800'
-                              : 'bg-white text-slate-400 border-slate-200 shadow-2xs'
+                            ? 'bg-[color:var(--done-tint)] text-[color:var(--done)] border-[color:var(--done)]'
+                            : 'bg-[color:var(--surface-raised)] text-[color:var(--ink-muted)] border-[color:var(--line)]'
                         }`}>
                           {idx + 1}
                         </div>
                         <div>
-                          <h4 className={`text-xs font-bold leading-tight ${isActive ? 'text-blue-600' : isDark ? 'text-slate-200' : 'text-slate-850'}`}>
+                          <h4 className={`text-xs font-bold leading-tight ${isActive ? 'text-[color:var(--action)]' : 'text-[color:var(--ink)]'}`}>
                             {step.label}
                           </h4>
-                          <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">{step.detail}</p>
+                          <p className="text-[10px] text-[color:var(--ink-muted)] mt-0.5 leading-snug">{step.detail}</p>
                         </div>
                       </div>
                     );
@@ -172,8 +150,8 @@ export default function HowItWorks() {
                 </div>
               </div>
 
-              <div className={`pt-6 border-t mt-6 text-center lg:text-left transition-colors duration-300 ${isDark ? 'border-slate-800' : 'border-slate-200/60'}`}>
-                <span className="text-[11px] text-slate-400 italic">
+              <div className="pt-(--space-5) border-t mt-(--space-5) text-center lg:text-left transition-colors duration-150 border-[color:var(--line)]">
+                <span className="text-[11px] text-[color:var(--ink-muted)] italic">
                   Press &ldquo;Next Step&rdquo; to simulate collaborative multi-agent routing.
                 </span>
               </div>
@@ -187,74 +165,45 @@ export default function HowItWorks() {
 
       {/* 2. Future of Work Section */}
       <section id="future-of-work" className="py-12 md:py-16 lg:py-24 relative overflow-hidden">
-        {isDark && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-violet-600/5 rounded-full blur-[140px] pointer-events-none" />
-        )}
-        
-        <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6 space-y-16 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest font-mono border ${
-              isDark 
-                ? 'bg-violet-950/80 border-violet-500/30 text-violet-400' 
-                : 'bg-violet-50 border-violet-200 text-violet-600'
-            }`}>
-              THE FUTURE PLATFORM
-            </div>
-            <h2 className={`font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight transition-colors duration-300 ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-              The future of work is not another app.<br />
-              <span className="text-blue-600 font-extrabold">
-                It is agents that can be reached.
-              </span>
-            </h2>
-            <p className={`text-sm sm:text-base leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+
+        <div className="mx-auto w-full max-w-(--container-max) px-(--space-4) md:px-(--space-5) space-y-(--space-8) relative z-10">
+
+          <div className="text-center max-w-3xl mx-auto space-y-(--space-4)">
+            <ReplyHeadline>how can teams reach their agents?</ReplyHeadline>
+            <p className="text-sm sm:text-base leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">
               Business users should not need to learn a new interface for every workflow. They already know how to send email. Hello Agent makes agents reachable, pluggable, and operational today.
             </p>
           </div>
 
           {/* Bold Statement Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-[1200px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-(--space-5) w-full max-w-(--container-max) mx-auto">
             {statementCards.map((card, idx) => (
               <div
                 key={idx}
                 id={`statement-card-${idx}`}
-                className={`p-6 rounded-2xl border transition-all duration-300 space-y-3 ${
-                  isDark 
-                    ? 'border-slate-900 bg-slate-900/20 hover:border-blue-500/20 hover:bg-slate-900/30' 
-                    : 'border-slate-200 bg-white hover:border-blue-400/30 hover:bg-slate-50 hover:shadow-xs'
-                }`}
+                className="ha-card p-(--space-5) rounded-(--radius-md) border transition-all duration-150 space-y-(--space-3) border-[color:var(--line)] bg-[color:var(--surface-raised)] hover:border-[color:var(--action)] hover:bg-[color:var(--surface-200)]"
               >
-                <div className={`flex h-9 w-9 items-center justify-center rounded-xl border text-blue-600 transition-colors duration-300 ${
-                  isDark ? 'bg-slate-950 border-slate-900' : 'bg-slate-50 border-slate-200'
-                }`}>
+                <div className="flex h-9 w-9 items-center justify-center rounded-(--radius-md) border text-[color:var(--action)] transition-colors duration-150 bg-[color:var(--surface-100)] border-[color:var(--line)]">
                   <Sparkles className="h-4.5 w-4.5" />
                 </div>
-                <h3 className={`font-display text-base font-bold transition-colors duration-300 ${isDark ? 'text-slate-100' : 'text-slate-850'}`}>{card.title}</h3>
-                <p className={`text-xs sm:text-sm leading-relaxed transition-colors duration-300 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{card.desc}</p>
+                <h3 className="font-display text-base font-bold transition-colors duration-150 text-[color:var(--ink)]">{card.title}</h3>
+                <p className="text-xs sm:text-sm leading-relaxed transition-colors duration-150 text-[color:var(--ink-muted)]">{card.desc}</p>
               </div>
             ))}
           </div>
 
           {/* Futuristic command network visual caption */}
-          <div className={`rounded-3xl border p-6 w-full max-w-[1200px] mx-auto relative overflow-hidden transition-colors duration-300 ${
-            isDark ? 'border-slate-900 bg-slate-950' : 'border-slate-200 bg-[#fafafa]'
-          }`}>
+          <div className="rounded-(--radius-lg) border p-(--space-5) w-full max-w-(--container-max) mx-auto relative overflow-hidden transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)]">
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2">
-                <h4 className={`text-xs font-bold font-mono uppercase tracking-widest ${isDark ? 'text-white' : 'text-slate-700'}`}>
+                <h4 className="text-xs font-bold font-mono text-[color:var(--ink)]">
                   DELEGATED SYSTEM DISPATCH HUB
                 </h4>
-                <p className="text-xs text-slate-400 leading-normal max-w-2xl">
+                <p className="text-xs text-[color:var(--ink-muted)] leading-normal max-w-2xl">
                   Emails flow seamlessly into custom routing identities where core computational runtimes orchestrate system writes, ledger registers, and thread responses autonomously.
                 </p>
               </div>
-              <span className={`text-[10px] sm:text-xs font-mono font-bold px-3.5 py-1.5 rounded-lg shrink-0 border ${
-                isDark 
-                  ? 'text-cyan-400 border-cyan-800/40 bg-cyan-950/60' 
-                  : 'text-blue-600 border-blue-200 bg-blue-50'
-              }`}>
+              <span className="text-[10px] sm:text-xs font-mono font-bold px-3.5 py-1.5 rounded-(--radius-sm) shrink-0 border text-[color:var(--routed)] border-[color:var(--routed)] bg-[color:var(--routed-tint)]">
                 MESH_CONNECTED_NODE_ACTIVE
               </span>
             </div>
