@@ -1,3 +1,4 @@
+import { applyDesignTokens } from './designTokens';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 type Theme = 'light' | 'dark';
@@ -18,6 +19,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = window.document.documentElement;
+    applyDesignTokens(theme === 'dark' ? 'ink' : 'paper');
     if (theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');

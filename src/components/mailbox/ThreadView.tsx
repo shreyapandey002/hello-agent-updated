@@ -1,6 +1,16 @@
-import { AlertTriangle, ArrowDownLeft, ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, FileText, PanelRightClose, PanelRightOpen, Paperclip } from 'lucide-react';
+import { designInk } from '../../designTokens';
+import { MailboxLogo } from './MailboxLogo';
+import { ChevronDown, ChevronLeft, ChevronRight, FileText, PanelRightClose, PanelRightOpen } from 'lucide-react';
+import { AlertTriangle, Copy, Check, Paperclip, Routed } from './MailboxIcons';
 import { useEffect, useMemo, useState } from 'react';
 import type { MessageItem, ThreadDetails } from '../../services/mailboxApi';
+
+const agentColors = ['indigo', 'clay', 'plum', 'ochre', 'slate', 'rose'];
+
+function agentGlyphColor(name: string) {
+  const index = Array.from(name.toLowerCase()).reduce((sum, letter) => sum + letter.codePointAt(0)!, 0);
+  return `var(--agent-${agentColors[index % agentColors.length]})`;
+}
 
 function formatMessageTime(value: string) {
   const date = new Date(value);
@@ -98,8 +108,8 @@ function getWebsiteFormRows(message: MessageItem, thread: ThreadDetails) {
 }
 
 function renderEmailHtml(html: string, isDark: boolean) {
-  const color = isDark ? '#e2e8f0' : '#334155';
-  const baseStyles = `<style>html,body{margin:0;padding:0;background:transparent!important;color:${color}!important;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:14px!important;line-height:1.6!important}body{padding:8px}img{max-width:100%;height:auto}</style>`;
+  const color = designInk[isDark ? 'ink' : 'paper'];
+  const baseStyles = `<style>html,body{margin:0;padding:0;background:transparent!important;color:${color}!important;font-family:system-ui,sans-serif!important;font-size:15px!important;line-height:22px!important}body{padding:8px;overflow-wrap:anywhere}img{max-width:100%;height:auto}</style>`;
   if (/<head\b[^>]*>/i.test(html)) {
     return html.replace(/<head\b[^>]*>/i, (head) => `${head}${baseStyles}`);
   }
@@ -166,11 +176,11 @@ export function ThreadView({
   nextThreadId?: number;
   isDark: boolean;
 }) {
-  const shell = isDark ? 'bg-[#111827] text-slate-100' : 'bg-[#f7f7f5] text-slate-900';
-  const border = isDark ? 'border-slate-800' : 'border-slate-200';
-  const soft = isDark ? 'text-slate-400' : 'text-slate-500';
-  const strong = isDark ? 'text-slate-100' : 'text-slate-900';
-  const card = isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white';
+  const shell = 'bg-[var(--surface-raised)] text-[color:var(--ink)]';
+  const border = 'border-[var(--line)]';
+  const soft = 'text-[color:var(--ink-muted)]';
+  const strong = 'text-[color:var(--ink)]';
+  const card = 'border-[var(--line)] bg-[var(--surface-raised)]';
   const isIndividualEmail = folder !== 'all';
 
   const orderedMessages = useMemo(
@@ -257,9 +267,9 @@ export function ThreadView({
 
   if (loading) {
     return (
-      <div className={`flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden p-6 ${shell}`}>
-        <div className={`space-y-4 text-center ${soft}`}>
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
+      <div className={`flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden p-(--space-5) ${shell}`}>
+        <div className={`space-y-(--space-4) text-center ${soft}`}>
+          <MailboxLogo mark />
           <div>Loading conversation…</div>
         </div>
       </div>
@@ -268,12 +278,12 @@ export function ThreadView({
 
   if (error) {
     return (
-      <div className={`flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden p-6 ${shell}`}>
-        <div className={isDark ? 'max-w-md rounded-2xl border border-red-500/40 bg-red-500/10 p-6 text-center text-red-200' : 'max-w-md rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700'}>
-          <div className="mb-2 flex justify-center"><AlertTriangle className="h-6 w-6" /></div>
+      <div className={`flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden p-(--space-5) ${shell}`}>
+        <div className="max-w-md rounded-(--radius-md) border border-[var(--blocked)] bg-[var(--blocked-tint)] p-(--space-5) text-center text-[color:var(--blocked)]">
+          <div className="mb-(--space-2) flex justify-center"><AlertTriangle className="h-6 w-6" /></div>
           <div className="font-semibold">Unable to load this thread</div>
-          <div className={isDark ? 'mt-2 text-sm text-red-300' : 'mt-2 text-sm text-red-600'}>{error}</div>
-          <button type="button" onClick={onRetry} className={isDark ? 'mt-4 rounded-lg bg-red-500 px-3 py-2 text-sm font-medium text-white hover:bg-red-400' : 'mt-4 rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-500'}>
+          <div className="mt-(--space-2) mb-small text-[color:var(--blocked)]">{error}</div>
+          <button type="button" onClick={onRetry} className="mt-(--space-4) rounded-(--radius-sm) mb-primary px-(--space-3) py-(--space-2)">
             Try again
           </button>
         </div>
@@ -283,10 +293,10 @@ export function ThreadView({
 
   if (!thread) {
     return (
-      <div className={`flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden p-6 text-center ${shell}`}>
+      <div className={`flex h-full min-h-0 min-w-0 items-center justify-center overflow-hidden p-(--space-5) text-center ${shell}`}>
         <div>
-          <div className={`text-xl font-semibold ${strong}`}>Select a conversation</div>
-          <div className={`mt-2 text-sm ${soft}`}>Choose a thread to read the full email history.</div>
+          <div className={`mb-heading font-semibold ${strong}`}>Select a conversation</div>
+          <div className={`mt-(--space-2) mb-small ${soft}`}>Choose a thread to read the full email history.</div>
         </div>
       </div>
     );
@@ -303,37 +313,37 @@ export function ThreadView({
 
   return (
     <div className={`flex h-full min-h-0 min-w-0 flex-col overflow-hidden ${shell}`}>
-      <div className={`min-w-0 shrink-0 border-b px-3 py-2 ${border}`}>
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <button type="button" onClick={onBack} title="Back to inbox" aria-label="Back to inbox" className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${isDark ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>
+      <div className={`min-w-0 shrink-0 border-b px-(--space-3) py-(--space-2) ${border}`}>
+        <div className="flex min-w-0 flex-wrap items-center gap-(--space-2)">
+          <button type="button" onClick={onBack} title="Back to inbox" aria-label="Back to inbox" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-(--radius-sm) border border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)]">
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold" title={orderedMessages[0]?.subject || thread.subject || 'No subject'}>{orderedMessages[0]?.subject || thread.subject || 'No subject'}</div>
-            {threadSummary ? <div className={`truncate text-[10px] ${soft}`} title={threadSummary}>{threadSummary}</div> : null}
+          <div className="mb-thread-title min-w-0 flex-1">
+            <div className="truncate mb-heading" title={orderedMessages[0]?.subject || thread.subject || 'No subject'}>{orderedMessages[0]?.subject || thread.subject || 'No subject'}</div>
+            {threadSummary ? <div className={`truncate mb-label ${soft}`} title={threadSummary}>{threadSummary}</div> : null}
           </div>
-          <div className={`flex shrink-0 items-center rounded-full border p-0.5 ${isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-slate-100'}`} role="tablist" aria-label="Message view">
+          <div className="flex shrink-0 items-center rounded-(--radius-full) border p-(--space-1) border-[var(--line)] bg-[var(--surface-200)]" role="tablist" aria-label="Message view">
             {(['Rendered', 'Text', 'Headers'] as const).map((tab) => (
-              <button key={tab} type="button" role="tab" aria-selected={activeTab === tab} onClick={() => setActiveTab(tab)} className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${activeTab === tab ? (isDark ? 'bg-blue-600 text-white' : 'bg-slate-900 text-white shadow-sm') : soft}`}>{tab}</button>
+              <button key={tab} type="button" role="tab" aria-selected={activeTab === tab} onClick={() => setActiveTab(tab)} className={`rounded-(--radius-full) px-(--space-2) py-(--space-1) mb-label font-medium mb-transition ${activeTab === tab ? 'bg-[var(--routed-tint)] text-[color:var(--ink)]' : soft}`}>{tab}</button>
             ))}
           </div>
-          <div className="flex shrink-0 items-center gap-1">
-            <button type="button" disabled={!canNavigatePrevious} onClick={() => previousThreadId && onNavigateThread(previousThreadId)} title="Previous thread" aria-label="Previous thread" className={`inline-flex h-8 w-8 items-center justify-center rounded-md border disabled:cursor-not-allowed disabled:opacity-40 ${isDark ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}><ChevronLeft className="h-4 w-4" /></button>
-            <button type="button" disabled={!canNavigateNext} onClick={() => nextThreadId && onNavigateThread(nextThreadId)} title="Next thread" aria-label="Next thread" className={`inline-flex h-8 w-8 items-center justify-center rounded-md border disabled:cursor-not-allowed disabled:opacity-40 ${isDark ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}><ChevronRight className="h-4 w-4" /></button>
+          <div className="flex shrink-0 items-center gap-(--space-1)">
+            <button type="button" disabled={!canNavigatePrevious} onClick={() => previousThreadId && onNavigateThread(previousThreadId)} title="Previous thread" aria-label="Previous thread" className="inline-flex h-8 w-8 items-center justify-center rounded-(--radius-sm) border disabled:cursor-not-allowed border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)]"><ChevronLeft className="h-4 w-4" /></button>
+            <button type="button" disabled={!canNavigateNext} onClick={() => nextThreadId && onNavigateThread(nextThreadId)} title="Next thread" aria-label="Next thread" className="inline-flex h-8 w-8 items-center justify-center rounded-(--radius-sm) border disabled:cursor-not-allowed border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)]"><ChevronRight className="h-4 w-4" /></button>
           </div>
-          <button type="button" onClick={() => setDetailsOpen((value) => !value)} title={detailsOpen ? 'Hide details' : 'Show details'} aria-label={detailsOpen ? 'Hide details' : 'Show details'} className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${isDark ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}>
+          <button type="button" onClick={() => setDetailsOpen((value) => !value)} title={detailsOpen ? 'Hide details' : 'Show details'} aria-expanded={detailsOpen} aria-label={detailsOpen ? 'Hide details' : 'Show details'} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-(--radius-sm) border border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)]">
             {detailsOpen ? <PanelRightClose className="h-4 w-4" /> : <PanelRightOpen className="h-4 w-4" />}
           </button>
         </div>
-        <div className="mt-1 flex min-w-0 items-center justify-between gap-2">
-          <div className={`truncate text-[11px] ${soft}`} title={thread.mailbox}>{thread.mailbox} · {folder === 'all' ? `${orderedMessages.length} messages` : 'Individual email'}</div>
-          {folder === 'all' ? <div className="flex shrink-0 gap-1"><button type="button" onClick={expandAll} className={`rounded px-2 py-1 text-[10px] ${soft}`}>Expand all</button><button type="button" onClick={collapseAll} className={`rounded px-2 py-1 text-[10px] ${soft}`}>Collapse all</button></div> : null}
+        <div className="mt-(--space-1) flex min-w-0 items-center justify-between gap-(--space-2)">
+          <div className={`truncate mb-label ${soft}`} title={thread.mailbox}><span className="mb-address">{thread.mailbox}</span> · {folder === 'all' ? `${orderedMessages.length} messages` : 'Individual email'}</div>
+          {folder === 'all' ? <div className="flex shrink-0 gap-(--space-1)"><button type="button" onClick={expandAll} className={`rounded-(--radius-xs) px-(--space-2) py-(--space-1) mb-label ${soft}`}>Expand all</button><button type="button" onClick={collapseAll} className={`rounded-(--radius-xs) px-(--space-2) py-(--space-1) mb-label ${soft}`}>Collapse all</button></div> : null}
         </div>
       </div>
 
-      <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
-      <div className={`${isIndividualEmail ? 'min-h-0 min-w-0 flex-1 overflow-hidden p-5' : 'mr-2 min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain p-5'} thin-scrollbar`}>
-        <div className={isIndividualEmail ? 'flex h-full min-h-0 min-w-0 flex-col' : 'space-y-3'}>
+      <div className="mb-reading-grid flex min-h-0 min-w-0 flex-1 overflow-hidden">
+      <div className={`${isIndividualEmail ? 'min-h-0 min-w-0 flex-1 overflow-hidden p-(--space-5)' : 'mr-(--space-2) min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain p-(--space-5)'} thin-scrollbar`}>
+        <div className={isIndividualEmail ? 'flex h-full min-h-0 min-w-0 flex-col' : 'space-y-(--space-3)'}>
           {orderedMessages.map((message, index) => {
             const isInbound = message.direction === 'inbound';
             const isExpanded = expandedIds.has(message.id);
@@ -347,22 +357,23 @@ export function ThreadView({
             const websiteForm = isWebsiteForm ? getWebsiteFormRows(message, thread) : null;
             const chips = getMessageChips(message, thread);
             const badgeTone = isInbound
-              ? 'border-slate-200 bg-slate-100 text-slate-700'
+              ? 'border-[var(--line)] bg-[var(--surface-200)] text-[color:var(--ink)]'
               : message.status === 'failed'
-                ? isDark ? 'border-red-500/40 bg-red-500/10 text-red-300' : 'border-red-200 bg-red-50 text-red-700'
-                : isDark ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300' : 'border-emerald-200 bg-emerald-50 text-emerald-700';
-            const initials = (senderName || 'A').split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+                ? 'border-[var(--blocked)] bg-[var(--blocked-tint)] text-[color:var(--blocked)]'
+                : 'border-[var(--done)] bg-[var(--done-tint)] text-[color:var(--done)]';
+            const glyphName = isInbound ? senderName : message.agent_name || thread.handled_by || senderName;
+            const initial = Array.from(String(glyphName).trim())[0]?.toUpperCase() || 'A';
 
             return (
-              <div key={message.id} className={isIndividualEmail ? 'flex min-h-0 min-w-0 flex-1 flex-col' : 'relative min-w-0 pl-7'}>
+              <div key={message.id} className={isIndividualEmail ? 'flex min-h-0 min-w-0 flex-1 flex-col' : 'relative min-w-0 pl-(--space-6)'}>
                 {!isIndividualEmail && index < orderedMessages.length - 1 ? (
-                  <div className={`absolute left-[15px] top-0 h-full w-px ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`} />
+                  <div className="absolute left-[15px] top-0 h-full w-px bg-[var(--surface-200)]" />
                 ) : null}
                 {!isIndividualEmail ? (
-                  <div className={`absolute left-0 top-3 h-4 w-4 rounded-full border-2 ${isDark ? 'border-slate-900 bg-sky-500' : 'border-white bg-sky-600'}`} />
+                  <div className="absolute left-0 top-3 h-4 w-4 rounded-(--radius-full) border-2 border-[var(--line)] bg-[var(--routed-tint)]" />
                 ) : null}
 
-                <div className={`${isIndividualEmail ? 'flex min-h-0 min-w-0 flex-1 flex-col ' : 'min-w-0 '}overflow-hidden rounded-lg border ${card}`}>
+                <div className={`${isIndividualEmail ? 'flex min-h-0 min-w-0 flex-1 flex-col' : 'min-w-0 '} overflow-hidden rounded-(--radius-md) border ${card}`}>
                   <button
                     type="button"
                     onClick={() => setExpandedIds((current) => {
@@ -377,17 +388,20 @@ export function ThreadView({
                     aria-expanded={isExpanded}
                     className="w-full shrink-0 text-left"
                   >
-                    <div className="flex min-w-0 items-start justify-between gap-3 p-4">
-                      <div className="flex min-w-0 items-start gap-3">
-                        <div className={`flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-semibold ${isInbound ? (isDark ? 'bg-[#d9f7ea] text-slate-800' : 'bg-emerald-100 text-emerald-900') : (isDark ? 'bg-slate-200 text-slate-900' : 'bg-slate-900 text-white')}`}>
-                          {initials}
+                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-(--space-3) p-(--space-4)">
+                      <div className="flex min-w-0 items-start gap-(--space-3)">
+                        <div className={`flex h-9 w-9 shrink-0 items-center justify-center mb-label font-semibold ${isInbound ? 'mb-contact-glyph' : 'mb-agent-glyph'}`}
+                          style={isInbound ? undefined : { backgroundColor: agentGlyphColor(glyphName) }}
+                          aria-hidden="true"
+                        >
+                          {initial}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className={`break-words text-sm font-semibold [overflow-wrap:anywhere] ${strong}`}>{senderName} <span className={`text-[11px] font-normal ${soft}`}>&lt;{senderEmail}&gt;</span></div>
-                          <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
+                          <div className={`break-words mb-small font-semibold [overflow-wrap:anywhere] ${strong}`}>{senderName} <span className={`mb-address ${soft}`}>&lt;{senderEmail}&gt;</span></div>
+                          <div className="mt-(--space-1) flex min-w-0 flex-wrap items-center gap-(--space-2)">
                             {chips.map((chip) => (
-                              <span key={`${message.id}-${chip.label}`} className={`inline-flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${chip.label === 'Status' ? badgeTone : (isDark ? 'border-slate-700 bg-slate-800 text-slate-200' : 'border-slate-200 bg-slate-100 text-slate-700')}`}>
-                                <span className="opacity-70">{chip.label}:</span>
+                              <span key={`${message.id}-${chip.label}`} className={`inline-flex min-w-0 max-w-full flex-wrap items-center gap-(--space-1) rounded-(--radius-full) border px-(--space-2) py-(--space-1) mb-label font-medium ${chip.label === 'Status' ? `mb-status ${badgeTone}` : 'border-[var(--line)] bg-[var(--surface-200)] text-[color:var(--ink)]'}`}>
+                                <span className="text-current">{chip.label}:</span>
                                 <span className="break-words [overflow-wrap:anywhere]">{chip.value}</span>
                               </span>
                             ))}
@@ -395,27 +409,27 @@ export function ThreadView({
                         </div>
                       </div>
 
-                      <div className="flex shrink-0 items-center gap-2 text-[11px] text-slate-500">
-                        <span className={soft}>{formatMessageTime(message.created_at)}</span>
-                        <ChevronDown className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                      <div className="flex shrink-0 items-center gap-(--space-2) mb-label text-[color:var(--ink-muted)]">
+                        <span className={`mb-meta ${soft}`}>{formatMessageTime(message.created_at)}</span>
+                        <ChevronDown className={`h-4 w-4 mb-transition ${isExpanded ? 'rotate-180' : ''}`} />
                       </div>
                     </div>
                   </button>
 
-                  <div className={`border-t px-4 py-1.5 text-[11px] ${border}`}>
+                  <div className={`border-t px-(--space-4) py-(--space-1) mb-label ${border}`}>
                     <button type="button" onClick={() => setRecipientExpandedIds((current) => {
                       const next = new Set(current);
                       if (next.has(message.id)) next.delete(message.id);
                       else next.add(message.id);
                       return next;
-                    })} className={`flex max-w-full items-center gap-1 text-left ${soft}`} aria-expanded={recipientExpandedIds.has(message.id)}>
+                    })} className={`flex max-w-full items-center gap-(--space-1) text-left mb-address ${soft}`} aria-expanded={recipientExpandedIds.has(message.id)}>
                       <span className={recipientExpandedIds.has(message.id) ? 'break-all' : 'truncate'} title={message.to_addr || 'Unknown recipient'}>to {message.to_addr || 'Unknown recipient'}</span>
-                      <ChevronDown className={`h-3 w-3 shrink-0 transition-transform ${recipientExpandedIds.has(message.id) ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`h-3 w-3 shrink-0 mb-transition ${recipientExpandedIds.has(message.id) ? 'rotate-180' : ''}`} />
                     </button>
                   </div>
 
                   {!isExpanded ? (
-                    <div className={`border-t px-4 pb-3 pt-2 text-sm ${isDark ? 'border-slate-800 text-slate-300' : 'border-slate-200 text-slate-600'}`}>
+                    <div className="border-t px-(--space-4) pb-(--space-3) pt-(--space-2) mb-small border-[var(--line)] text-[color:var(--ink-muted)]">
                       {isWebsiteForm ? (
                         <p className="break-words leading-snug [overflow-wrap:anywhere]">
                           {compactWebsiteSummary || previewText}
@@ -427,14 +441,14 @@ export function ThreadView({
                       )}
                     </div>
                   ) : (
-                    <div className={`${isIndividualEmail ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden ' : ''}border-t px-4 py-4 ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                    <div className={`${isIndividualEmail ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : ''} border-t px-(--space-4) py-(--space-4) ${border}`}>
                       <div className={`${isIndividualEmail ? '-ml-4 -mr-2 -mb-4 min-h-0 flex-1 overflow-y-auto overscroll-y-contain thin-scrollbar' : ''} min-w-0 overflow-x-hidden`}>
                         <div className="min-w-0">
                           {activeTab === 'Text' ? (
-                            <pre className={`whitespace-pre-wrap break-words rounded-md p-4 font-mono text-[13px] leading-[1.6] [overflow-wrap:anywhere] ${isDark ? 'bg-slate-950/60 text-slate-200' : 'bg-slate-50 text-slate-700'}`}>{bodyText}</pre>
+                            <pre className="whitespace-pre-wrap break-words rounded-(--radius-sm) p-(--space-4) mb-meta mb-small  [overflow-wrap:anywhere] bg-[var(--surface-200)] text-[color:var(--ink)]">{bodyText}</pre>
                           ) : activeTab === 'Headers' ? (
-                            <div className="space-y-3">
-                              <dl className={`overflow-hidden rounded-md border text-sm ${isDark ? 'border-slate-700 divide-slate-800' : 'border-slate-200 divide-slate-100'}`}>
+                            <div className="space-y-(--space-3)">
+                              <dl className="overflow-hidden rounded-(--radius-sm) border mb-small border-[var(--line)] divide-[var(--line)]">
                                 {[
                                   ['Message ID', message.provider_email_id || '—'],
                                   ['Direction', message.direction],
@@ -448,32 +462,32 @@ export function ThreadView({
                                 ].map(([label, value]) => {
                                   const copyKey = `${message.id}-${label}`;
                                   return (
-                                    <div key={label} className={`group grid grid-cols-[minmax(6rem,0.35fr)_minmax(0,1fr)_1.5rem] items-center gap-3 border-b px-3 py-2 last:border-b-0 ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
-                                      <dt className={`text-[12px] ${soft}`}>{label}</dt>
-                                      <dd className={`min-w-0 break-words text-[13px] ${strong}`}>{value || '—'}</dd>
-                                      <button type="button" onClick={() => void copyDetailValue(copyKey, value || '—')} aria-label={`Copy ${label}`} title={copiedField === copyKey ? 'Copied' : `Copy ${label}`} className={`inline-flex h-6 w-6 items-center justify-center rounded opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 ${isDark ? 'text-slate-400 hover:bg-slate-800' : 'text-slate-500 hover:bg-slate-100'}`}>
+                                    <div key={label} className="group grid grid-cols-[minmax(6rem,0.35fr)_minmax(0,1fr)_1.5rem] items-center gap-(--space-3) border-b px-(--space-3) py-(--space-2) last:border-b-0 border-[var(--line)]">
+                                      <dt className={`mb-label ${soft}`}>{label}</dt>
+                                      <dd className={`min-w-0 break-words [overflow-wrap:anywhere] ${['Message ID', 'Date'].includes(label) ? 'mb-meta' : ['From', 'To'].includes(label) ? 'mb-address' : 'mb-small'} ${strong}`}>{value || '—'}</dd>
+                                      <button type="button" onClick={() => void copyDetailValue(copyKey, value || '—')} aria-label={`Copy ${label}`} title={copiedField === copyKey ? 'Copied' : `Copy ${label}`} className="inline-flex h-6 w-6 items-center justify-center rounded-(--radius-xs) opacity-0 mb-transition group-hover:opacity-100 group-focus-within:opacity-100 text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)]">
                                         {copiedField === copyKey ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                                       </button>
                                     </div>
                                   );
                                 })}
                               </dl>
-                              <details className={`rounded-md border ${isDark ? 'border-slate-700 bg-slate-950/40' : 'border-slate-200 bg-slate-50'}`}>
-                                <summary className={`cursor-pointer px-3 py-2 text-xs font-medium ${soft}`}>Metadata JSON</summary>
-                                <pre className={`overflow-x-auto whitespace-pre-wrap break-words border-t p-3 font-mono text-[11px] leading-5 ${isDark ? 'border-slate-700 text-slate-300' : 'border-slate-200 text-slate-700'}`}>{JSON.stringify(message.metadata || {}, null, 2)}</pre>
+                              <details className="rounded-(--radius-sm) border border-[var(--line)] bg-[var(--surface-200)]">
+                                <summary className={`cursor-pointer px-(--space-3) py-(--space-2) mb-label font-medium ${soft}`}>Metadata JSON</summary>
+                                <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] border-t p-(--space-3) mb-meta mb-label leading-5 border-[var(--line)] text-[color:var(--ink-muted)]">{JSON.stringify(message.metadata || {}, null, 2)}</pre>
                               </details>
                             </div>
                           ) : websiteForm ? (
-                            <div className={`rounded-md border p-4 ${isDark ? 'border-slate-700 bg-slate-950/40' : 'border-slate-200 bg-white'}`}>
-                              <div className="grid grid-cols-[minmax(7rem,0.35fr)_minmax(0,1fr)] gap-x-4 gap-y-2.5">
+                            <div className="rounded-(--radius-sm) border p-(--space-4) border-[var(--line)] bg-[var(--surface-raised)]">
+                              <div className="grid grid-cols-[minmax(7rem,0.35fr)_minmax(0,1fr)] gap-x-(--space-4) gap-y-(--space-2)">
                                 {websiteForm.rows.map(([label, value]) => (
                                   <div key={label} className="contents">
-                                    <div className={`text-[13px] ${soft}`}>{label}</div>
-                                    <div className={`min-w-0 break-words text-sm font-normal [overflow-wrap:anywhere] ${strong}`}>{value}</div>
+                                    <div className={`mb-small ${soft}`}>{label}</div>
+                                    <div className={`min-w-0 break-words mb-small font-normal [overflow-wrap:anywhere] ${strong}`}>{value}</div>
                                   </div>
                                 ))}
                               </div>
-                              {websiteForm.useCase ? <div className={`mt-3 border-t pt-3 ${isDark ? 'border-slate-700' : 'border-slate-200'}`}><div className={`mb-1 text-[13px] ${soft}`}>Use case</div><div className={`whitespace-pre-wrap break-words text-sm font-normal leading-[1.6] [overflow-wrap:anywhere] ${strong}`}>{websiteForm.useCase}</div></div> : null}
+                              {websiteForm.useCase ? <div className="mt-(--space-3) border-t pt-(--space-3) border-[var(--line)]"><div className={`mb-(--space-1) mb-small ${soft}`}>Use case</div><div className={`whitespace-pre-wrap break-words mb-small font-normal  [overflow-wrap:anywhere] ${strong}`}>{websiteForm.useCase}</div></div> : null}
                             </div>
                           ) : message.body_html ? (
                             <iframe
@@ -495,18 +509,18 @@ export function ThreadView({
                               style={{ height: 240 }}
                             />
                           ) : (
-                            <div className={`min-w-0 whitespace-pre-wrap break-words text-sm leading-[1.6] [overflow-wrap:anywhere] ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
+                            <div className="min-w-0 whitespace-pre-wrap break-words mb-small  [overflow-wrap:anywhere] text-[color:var(--ink)]">
                               {bodyText}
                             </div>
                           )}
 
                           {activeTab === 'Rendered' && message.metadata.attachments?.length ? (
-                            <div className="mt-4 space-y-2">
-                              <div className={`flex items-center gap-2 text-xs font-semibold ${soft}`}>
+                            <div className="mt-(--space-4) space-y-(--space-2)">
+                              <div className={`flex items-center gap-(--space-2) mb-label font-semibold ${soft}`}>
                                 <Paperclip className="h-3.5 w-3.5" />
                                 Attachments ({message.metadata.attachments.length})
                               </div>
-                              <div className="flex flex-wrap gap-2">
+                              <div className="flex flex-wrap gap-(--space-2)">
                                 {message.metadata.attachments.map((attachment) => {
                                   const emailId = message.provider_email_id || message.metadata.email_id;
                                   const attachmentUrl = emailId
@@ -525,12 +539,12 @@ export function ThreadView({
                                       rel="noreferrer"
                                       aria-disabled={!attachmentUrl}
                                       onClick={!attachmentUrl ? (event) => event.preventDefault() : undefined}
-                                      className={`flex min-w-0 max-w-full items-center gap-3 rounded-md border px-3 py-2 ${isDark ? 'border-slate-700 bg-slate-950/60 hover:bg-slate-800' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'} ${!attachmentUrl ? 'cursor-not-allowed opacity-60' : ''}`}
+                                      className={`flex min-w-0 max-w-full items-center gap-(--space-3) rounded-(--radius-sm) border px-(--space-3) py-(--space-2) border-[var(--line)] bg-[var(--surface-200)] hover:bg-[var(--surface-200)] ${!attachmentUrl ? 'cursor-not-allowed' : ''}`}
                                     >
-                                      <FileText className={`h-5 w-5 shrink-0 ${isDark ? 'text-slate-300' : 'text-slate-500'}`} />
+                                      <FileText className="h-5 w-5 shrink-0 text-[color:var(--ink-muted)]" />
                                       <span className="min-w-0">
-                                        <span className={`block break-all text-xs font-medium ${strong}`}>{attachment.filename}</span>
-                                        <span className={`mt-0.5 block text-[10px] ${soft}`}>
+                                        <span className={`block break-all mb-label font-medium ${strong}`}>{attachment.filename}</span>
+                                        <span className={`mt-(--space-1) block mb-label ${soft}`}>
                                           {fileType} · {formatAttachmentSize(attachment.size)}
                                         </span>
                                       </span>
@@ -552,51 +566,50 @@ export function ThreadView({
       </div>
 
       {detailsOpen ? (
-        <aside className={`mailbox-details-panel hidden min-h-0 w-[300px] shrink-0 flex-col overflow-y-auto border-l px-4 py-4 min-[1280px]:flex ${border} ${isDark ? 'bg-[#111827]' : 'bg-white'}`} aria-label="Message details">
+        <aside className={`mailbox-details-panel min-h-0 shrink-0 flex-col overflow-y-auto border-l px-(--space-4) py-(--space-4) ${border} bg-[var(--surface-raised)]`} aria-label="Message details">
           {detailMessage ? <>
-            <section className={`border-b pb-4 ${border}`}>
-              <h3 className={`mb-3 text-xs font-semibold ${strong}`}>Message</h3>
-              <div className="mb-3 flex items-center gap-2">
-                {detailMessage.status === 'failed' ? <AlertTriangle className="h-4 w-4 text-red-500" /> : detailMessage.direction === 'inbound' ? <ArrowDownLeft className="h-4 w-4 text-emerald-500" /> : <ArrowUpRight className="h-4 w-4 text-blue-500" />}
-                <span className={`text-xs font-medium ${detailMessage.status === 'failed' ? 'text-red-500' : detailMessage.direction === 'inbound' ? 'text-emerald-600' : 'text-blue-600'}`}>
+            <section className={`border-b pb-(--space-4) ${border}`}>
+              <h3 className={`mb-(--space-3) mb-label font-semibold ${strong}`}>Message</h3>
+              <div className="mb-(--space-3) flex items-center gap-(--space-2)">
+                <span className={`mb-status rounded-full px-(--space-2) py-(--space-1) mb-label ${detailMessage.status === 'failed' ? 'bg-[var(--blocked-tint)] text-[color:var(--blocked)]' : detailMessage.direction === 'inbound' ? 'bg-[var(--surface-200)]' : 'bg-[var(--done-tint)] text-[color:var(--done)]'}`}>
                   {detailMessage.status === 'failed' ? 'Failed' : detailMessage.direction === 'inbound' ? 'Received' : 'Sent'}
                 </span>
               </div>
-              <dl className="space-y-2 text-[11px]">
-                <div><dt className={soft}>From</dt><dd className={`mt-0.5 break-all ${strong}`}>{detailMessage.from_addr || 'Unknown sender'}</dd></div>
-                <div><dt className={soft}>To</dt><dd className={`mt-0.5 break-all ${strong}`}>{detailMessage.to_addr || 'Unknown recipient'}</dd></div>
-                <div><dt className={soft}>At</dt><dd className={`mt-0.5 ${strong}`}>{formatDetailedMessageTime(detailMessage.created_at)}</dd></div>
+              <dl className="space-y-(--space-2) mb-label">
+                <div><dt className={soft}>From</dt><dd className={`mt-(--space-1) break-all mb-address ${strong}`}>{detailMessage.from_addr || 'Unknown sender'}</dd></div>
+                <div><dt className={soft}>To</dt><dd className={`mt-(--space-1) break-all mb-address ${strong}`}>{detailMessage.to_addr || 'Unknown recipient'}</dd></div>
+                <div><dt className={soft}>At</dt><dd className={`mt-(--space-1) mb-meta ${strong}`}>{formatDetailedMessageTime(detailMessage.created_at)}</dd></div>
               </dl>
             </section>
-            <section className={`border-b py-4 ${border}`}>
-              <h3 className={`mb-3 text-xs font-semibold ${strong}`}>Routing</h3>
-              <dl className="space-y-2 text-[11px]">
-                <div><dt className={soft}>Received at</dt><dd className={`mt-0.5 break-all ${strong}`}>{thread?.received_at || 'Not recorded'}</dd></div>
-                <div><dt className={soft}>Handled by</dt><dd className={`mt-0.5 break-words ${strong}`}>{thread?.handled_by || 'Not recorded'}</dd></div>
-                <div><dt className={soft}>Reason</dt><dd className={`mt-0.5 break-words ${strong}`}>{formatRouteReason(thread?.route_reason ?? null)}</dd></div>
+            <section className="mb-routing">
+              <h3 className={`mb-(--space-3) mb-label font-semibold ${strong}`}><Routed className="h-4 w-4" /> Routing</h3>
+              <dl className="space-y-(--space-2) mb-label">
+                <div><dt className={soft}>Received at</dt><dd className={`mt-(--space-1) break-all mb-address ${strong}`}>{thread?.received_at || 'Not recorded'}</dd></div>
+                <div><dt className={soft}>Handled by</dt><dd className={`mt-(--space-1) break-words ${strong}`}>{thread?.handled_by || 'Not recorded'}</dd></div>
+                <div><dt className={soft}>Routing reason</dt><dd className={`mt-(--space-1) break-words ${strong}`}>{formatRouteReason(thread?.route_reason ?? null)}</dd></div>
               </dl>
             </section>
-            <section className={`border-b py-4 ${border}`}>
-              <h3 className={`mb-3 text-xs font-semibold ${strong}`}>Identifiers</h3>
+            <section className={`border-b py-(--space-4) ${border}`}>
+              <h3 className={`mb-(--space-3) mb-label font-semibold ${strong}`}>Identifiers</h3>
               {[
                 ['Msg', detailMessage.provider_email_id || detailMessage.metadata?.email_id || '—'],
                 ['Thread', String(thread.id)],
               ].map(([label, value]) => (
-                <div key={label} className="mb-3 last:mb-0">
-                  <div className={`text-[10px] ${soft}`}>{label}</div>
-                  <div className="mt-1 flex min-w-0 items-center gap-1">
-                    <span className={`min-w-0 flex-1 truncate font-mono text-[10px] ${strong}`} title={value}>{value}</span>
-                    <button type="button" onClick={() => void copyDetailValue(label, value)} aria-label={`Copy ${label}`} title={copiedField === label ? 'Copied' : `Copy ${label}`} className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded ${isDark ? 'text-slate-400 hover:bg-slate-800' : 'text-slate-500 hover:bg-slate-100'}`}>
+                <div key={label} className="mb-(--space-3) last:mb-0">
+                  <div className={`mb-label ${soft}`}>{label}</div>
+                  <div className="mt-(--space-1) flex min-w-0 items-center gap-(--space-1)">
+                    <span className={`min-w-0 flex-1 truncate mb-meta ${strong}`} title={value}>{value}</span>
+                    <button type="button" onClick={() => void copyDetailValue(label, value)} aria-label={`Copy ${label}`} title={copiedField === label ? 'Copied' : `Copy ${label}`} className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-(--radius-xs) text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)]">
                       {copiedField === label ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     </button>
                   </div>
                 </div>
               ))}
             </section>
-            <section className="py-4">
-              <h3 className={`mb-3 text-xs font-semibold ${strong}`}>Labels</h3>
-              <div className="flex flex-wrap gap-1.5">
-                {detailLabels.length ? detailLabels.map((label) => <span key={label} className={`rounded border px-2 py-1 text-[10px] ${isDark ? 'border-slate-700 bg-slate-900 text-slate-300' : 'border-slate-200 bg-slate-50 text-slate-700'}`}>{label}</span>) : <span className={`text-[11px] ${soft}`}>No labels</span>}
+            <section className="py-(--space-4)">
+              <h3 className={`mb-(--space-3) mb-label font-semibold ${strong}`}>Labels</h3>
+              <div className="flex flex-wrap gap-(--space-1)">
+                {detailLabels.length ? detailLabels.map((label) => <span key={label} className="rounded-(--radius-xs) border px-(--space-2) py-(--space-1) mb-label border-[var(--line)] bg-[var(--surface-200)] text-[color:var(--ink-muted)]">{label}</span>) : <span className={`mb-label ${soft}`}>No labels</span>}
               </div>
             </section>
           </> : null}
@@ -604,7 +617,7 @@ export function ThreadView({
       ) : null}
       </div>
 
-      <div className={`shrink-0 border-t px-5 py-3 text-center text-xs ${soft} ${border}`}>
+      <div className={`shrink-0 border-t px-(--space-5) py-(--space-3) text-center mb-label ${soft} ${border}`}>
         {folder === 'all' ? 'Read-only view of agent conversations' : 'Read-only view of this email'}
       </div>
     </div>
