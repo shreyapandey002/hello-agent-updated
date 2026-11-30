@@ -1,3 +1,4 @@
+import { MailboxLogo } from '../components/mailbox/MailboxLogo';
 import { Moon, SunMedium } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -24,7 +25,7 @@ export default function LoginPage() {
   }, [loading, user, navigate]);
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-200">Loading…</div>;
+    return <div className="mb-ui min-h-screen flex items-center justify-center bg-[var(--surface-200)] text-[color:var(--ink)]">Loading…</div>;
   }
 
   if (user) {
@@ -48,50 +49,50 @@ export default function LoginPage() {
   };
 
   return (
-    <div className={`relative min-h-screen flex items-center justify-center px-4 py-12 transition-colors duration-300 ${isDark ? 'bg-slate-950 text-white' : 'bg-[#f5f7fb] text-slate-800'}`}>
+    <div className="mb-ui mb-login relative min-h-screen flex items-center justify-center px-(--space-4) py-(--space-7) mb-transition bg-[var(--surface-200)] text-[color:var(--ink)]">
       <button
         type="button"
         aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         onClick={toggleTheme}
-        className={`absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border ${isDark ? 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
+        className="absolute right-(--space-4) top-(--space-4) inline-flex h-10 w-10 items-center justify-center rounded-(--radius-full) border border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink)] hover:bg-[var(--surface-200)]"
       >
         {isDark ? <SunMedium className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </button>
-      <div className={`w-full max-w-md rounded-2xl border p-7 shadow-xl ${isDark ? 'border-slate-800 bg-slate-900/80' : 'border-slate-200 bg-white shadow-slate-200/60'}`}>
-        <div className="mb-6 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md">
-            <span className="font-display text-2xl font-bold">H</span>
-          </div>
-          <h1 className="mt-4 font-display text-2xl font-bold">Hello Agent Admin Login</h1>
+      <div className="mb-login-card w-full max-w-md rounded-(--radius-md) border border-[var(--line)] bg-[var(--surface-raised)]">
+        <div className="mb-(--space-5) text-center">
+          <MailboxLogo />
+          <h1 className="mt-(--space-4) mb-title font-bold">Admin sign-in</h1>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-(--space-4)">
           <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">Email</label>
+            <label htmlFor="login-email" className="mb-(--space-2) block mb-label font-semibold text-[color:var(--ink-muted)]">Email</label>
             <input
+              id="login-email" autoComplete="username"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className={`w-full rounded-xl border px-3 py-3 text-sm outline-none transition ${isDark ? 'border-slate-700 bg-slate-950 text-slate-100 focus:border-blue-500' : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-500'}`}
+              className="w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-3) mb-address outline-none mb-transition border-[var(--line-strong)] bg-[var(--surface-100)] text-[color:var(--ink)] focus:border-[var(--routed)]"
               placeholder="you@company.com"
               required
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">Password</label>
+            <label htmlFor="login-password" className="mb-(--space-2) block mb-label font-semibold text-[color:var(--ink-muted)]">Password</label>
             <input
+              id="login-password" autoComplete="current-password"
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className={`w-full rounded-xl border px-3 py-3 text-sm outline-none transition ${isDark ? 'border-slate-700 bg-slate-950 text-slate-100 focus:border-blue-500' : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-500'}`}
+              className="w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-3) mb-small outline-none mb-transition border-[var(--line-strong)] bg-[var(--surface-100)] text-[color:var(--ink)] focus:border-[var(--routed)]"
               placeholder="••••••••"
               required
             />
           </div>
 
           {error ? (
-            <div className="rounded-xl border border-red-500/50 bg-red-500/10 px-3 py-2 text-sm text-red-400">
+            <div className="rounded-(--radius-md) border border-[var(--blocked)] bg-[var(--blocked-tint)] px-(--space-3) py-(--space-2) mb-small text-[color:var(--blocked)]">
               {error}
             </div>
           ) : null}
@@ -99,7 +100,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+            className="mb-primary w-full px-(--space-4) py-(--space-3)"
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </button>
