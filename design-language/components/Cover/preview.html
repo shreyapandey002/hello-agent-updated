@@ -1,0 +1,27 @@
+<!-- @dsCard height=288 -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:var(--surface-100)}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--surface-100)}
+svg{position:absolute;inset:0}
+.brand{fill:var(--brand)}.deep{fill:var(--brand-deep)}.tick{fill:var(--tick)}.rt{fill:var(--routed-tint)}.paper{fill:var(--on-brand)}.act{fill:var(--action)}
+.slab{rx:var(--radius-lg)}.tile{rx:var(--radius-md)}
+.txt{position:absolute;left:40px;bottom:30px;max-width:440px}
+.name{font-family:var(--font-display);font-weight:800;font-size:92px;line-height:.92;letter-spacing:-2px;color:var(--ink);margin:0}
+.tag{font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink-muted);margin:16px 0 0}
+</style></head><body><div class="cv">
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<!-- blocks: brand slab 440x240 (bleeds top/right), action 160x96, routed-tint 96x64, tick triangles; radius-lg slab, radius-md tiles -->
+<!-- arrangement: one tall slab with two satellites below; the slab is the inbox the replies land in -->
+<!-- pattern: literal motif, the landing h's arrowhead repeated down the slab at space-6 (32px) pitch; chosen because the mark is a reply landing -->
+<!-- scales: space-6 32px pitch, space-5 24px gaps, radius-lg slab, radius-md tiles -->
+<rect class="brand slab" x="544" y="-24" width="440" height="240"/>
+<polygon class="paper" points="656,40 752,40 704,88"/>
+<polygon class="tick" points="656,88 752,88 704,136"/>
+<polygon class="tick" points="656,136 752,136 704,184"/>
+<polygon class="paper" points="800,40 896,40 848,88"/>
+<polygon class="tick" points="800,88 896,88 848,136"/>
+<rect class="act tile" x="480" y="240" width="160" height="96"/>
+<rect class="rt tile" x="840" y="240" width="96" height="64"/>
+</svg>
+<div class="txt"><p class="name">Hello<br>Agent</p><p class="tag">The colleague who always replies.</p></div>
+</div><script></script></body></html>

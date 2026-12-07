@@ -1,4 +1,3 @@
-import { applyDesignTokens } from './designTokens';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 type Theme = 'light' | 'dark';
@@ -12,14 +11,18 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('hello-agent-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return 'dark'; // Elegant default dark theme
+    try {
+      const approved = localStorage.getItem('ha-theme');
+      if (approved === 'ink' || approved === 'paper') return approved === 'ink' ? 'dark' : 'light';
+    } catch {
+      // Storage may be unavailable.
+    }
+    return 'light';
   });
 
   useEffect(() => {
     const root = window.document.documentElement;
-    applyDesignTokens(theme === 'dark' ? 'ink' : 'paper');
+    root.dataset.theme = theme === 'dark' ? 'ink' : 'paper';
     if (theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
@@ -29,7 +32,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
     }
-    localStorage.setItem('hello-agent-theme', theme);
+    try { localStorage.setItem('ha-theme', root.dataset.theme); } catch { /* Storage may be unavailable. */ }
   }, [theme]);
 
   const toggleTheme = () => {

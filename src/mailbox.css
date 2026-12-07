@@ -1,11 +1,11 @@
 @layer components {
-  .mb-ui { font: var(--text-body); }
-  .mb-title { font: var(--text-display-s); }
-  .mb-heading { font: var(--text-heading); }
-  .mb-small { font: var(--text-body-s); }
-  .mb-label { font: var(--text-label); }
-  .mb-meta { font: var(--text-meta); }
-  .mb-address { font: var(--text-address); }
+  .mb-ui { font: 400 15px/22px var(--font-sans); }
+  .mb-title { font: 800 26px/30px var(--font-display); }
+  .mb-heading { font: 600 18px/24px var(--font-sans); }
+  .mb-small { font: 400 13px/18px var(--font-sans); }
+  .mb-label { font: 600 12px/16px var(--font-sans); }
+  .mb-meta { font: 400 12px/16px var(--font-mono); }
+  .mb-address { font: 500 13px/20px var(--font-mono); }
 }
 
 .mb-ui {
@@ -49,7 +49,7 @@
 .mb-ui input::placeholder { color: var(--ink-muted); }
 
 .mb-primary {
-  font: var(--text-label);
+  font: 600 12px/16px var(--font-sans);
   background: var(--action);
   color: var(--on-action);
   min-height: var(--space-6);
@@ -218,7 +218,7 @@
   .mb-inbox-picker { max-width: 100%; }
   .mb-search { grid-column: 1 / -1; width: 100%; max-width: none; }
   .mb-list-heading { padding: var(--space-2); }
-  .mb-list-heading .mb-title { font: var(--text-heading); }
+  .mb-list-heading .mb-title { font: 600 18px/24px var(--font-sans); }
   .mb-thread-title { flex-basis: calc(100% - var(--space-7)); }
 
   .mb-sidebar .mb-brand-lockup { display: none; }

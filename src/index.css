@@ -1,9 +1,7 @@
 @import "tailwindcss";
 @import "./mailbox.css";
 
-@import "../design-language/tokens.css";
-@import "../design-language/components/bundle.css";
-@import "./site.css";
+@import "./styles/booking.css";
 
 .time-wheel-scroll {
   scrollbar-width: none;

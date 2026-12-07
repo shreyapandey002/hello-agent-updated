@@ -1,28 +1,32 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/static/branding/helloagent-favicon.svg" />
-    <link rel="apple-touch-icon" href="/static/branding/apple-touch-icon-180.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content="Email-native agents for business work. Send a request and get the completed work back in the same thread." />
+    <title>Hello Agent · AI agents with their own email address</title>
+    <meta name="description" content="Give each team an agent with its own email address. It does the work in your ERP, CRM and databases and replies in the same thread." />
     <meta name="theme-color" content="#0E4A43" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:title" content="Hello Agent · Re: it's done." />
+    <meta property="og:description" content="AI agents with their own email address. You write. They reply. Work gets done." />
+    <meta property="og:image" content="/og-image.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Hello Agent" />
-    <meta property="og:title" content="Hello Agent | Email-native agents for business work" />
-    <meta property="og:description" content="Send a request and get the completed work back in the same thread." />
-    <meta property="og:image" content="https://helloagent.email/static/branding/og-image-1200x630.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Hello Agent. Re: it's done." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://helloagent.email/static/branding/og-image-1200x630.png" />
-    <title>Hello Agent | Email-native agents for business work</title>
+    <meta name="twitter:title" content="Hello Agent · Re: it's done." />
+    <meta name="twitter:image" content="/og-image.png" />
+    <link rel="canonical" href="https://helloagent.email/" />
+    <link rel="preload" href="/fonts/ArchivoExpanded-Var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try { var t = localStorage.getItem('ha-theme'); if (t === 'ink' || t === 'paper') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

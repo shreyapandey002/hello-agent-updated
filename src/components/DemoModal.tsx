@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { X, Calendar, CheckCircle2, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Field } from '../website/approvedSite';
+import { X, Calendar, CheckCircle2, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface DemoModalProps {
   isOpen: boolean;
@@ -228,7 +228,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
     email: '',
     company: '',
     workflow: 'Operations',
-    volume: '100 - 500 emails/month',
+    volume: 'Under 500 emails a month',
     consultationDate: '',
     consultationTime: '',
     notes: ''
@@ -359,7 +359,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
       email: '',
       company: '',
       workflow: 'Operations',
-      volume: '100 - 500 emails/month',
+      volume: 'Under 500 emails a month',
       consultationDate: '',
       consultationTime: '',
       notes: ''
@@ -578,135 +578,78 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
     }`;
   };
 
-  const reduceMotion = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    const dialog = dialogRef.current;
+    const controls = (): HTMLElement[] => Array.from<HTMLElement>(dialog?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]') ?? []);
+    document.body.style.overflow = 'hidden';
+    controls()[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') handleClose();
+      if (event.key !== 'Tab') return;
+      const items = controls();
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        items.at(-1)?.focus();
+      } else if (!event.shiftKey && document.activeElement === items.at(-1)) {
+        event.preventDefault();
+        items[0]?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <AnimatePresence>
-      <div id="demo-modal-container" className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:items-center">
-        {/* Backdrop */}
-        <motion.div
-          id="demo-modal-backdrop"
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reduceMotion ? undefined : { opacity: 0 }}
-          onClick={handleClose}
-          className="site-modal-backdrop fixed inset-0"
-        />
-
-        {/* Modal Window */}
-        <motion.div
-          id="demo-modal-window" role="dialog" aria-modal="true" aria-label="Book a demo"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95, y: 15 }}
-          className="site-overlay relative mx-(--space-4) box-border w-[calc(100%-2rem)] max-w-xl max-h-[calc(100vh-40px)] overflow-y-auto rounded-(--radius-md) border p-(--space-5) transition-colors duration-150 z-10 sm:p-10 bg-[color:var(--surface-raised)] border-[color:var(--line)] text-[color:var(--ink)]"
-        >
-          {/* Close button */}
-          <button
-            id="close-modal-btn"
-            onClick={handleClose}
-            className="absolute top-4 right-4 transition-colors cursor-pointer text-[color:var(--ink-muted)] hover:text-[color:var(--ink)]"
-            aria-label="Close modal"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          {step === 1 ? (
-            <form id="demo-booking-form" onSubmit={handleSubmit} className="space-y-5">
-              <div id="demo-modal-header" className="space-y-1.5">
-                <h3 className="font-display text-2xl font-bold tracking-tight text-[color:var(--ink)]">
-                  Book a Hello Agent demo
-                </h3>
-                <p className="max-w-full break-words text-xs leading-relaxed sm:text-sm text-[color:var(--ink-muted)]">
-                  Let us show you how to automate your specific email-heavy workflows with absolute precision.
-                </p>
-              </div>
-
-              <div id="demo-form-fields" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <label htmlFor="name-input" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Full Name</label>
-                  <input
-                    id="name-input"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Aditi Jha"
-                    className="box-border w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-sm transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] placeholder-slate-650 focus:border-[color:var(--action)]"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="email-input" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Work Email</label>
-                  <input
-                    id="email-input"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="you@company.com"
-                    className="box-border w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-sm transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] placeholder-slate-650 focus:border-[color:var(--action)]"
-                  />
-                </div>
-
-                <div className="space-y-1.5 sm:col-span-2">
-                  <label htmlFor="company-input" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Company Name</label>
-                  <input
-                    id="company-input"
-                    type="text"
-                    required
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="Acme Logistics or Global Corp"
-                    className="box-border w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-sm transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] placeholder-slate-650 focus:border-[color:var(--action)]"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:col-span-2 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <label htmlFor="workflow-select" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Primary Email Workflow</label>
-                    <select
-                      id="workflow-select"
-                      value={formData.workflow}
-                      onChange={(e) => setFormData({ ...formData, workflow: e.target.value })}
-                      className="box-border w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-sm transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] focus:border-[color:var(--action)]"
-                    >
-                      <option value="Operations">Operations / Logistics</option>
-                      <option value="Support">Customer Support</option>
-                      <option value="Sales">Sales Vetting & Leads</option>
-                      <option value="Finance">Finance / Invoices</option>
-                      <option value="HR">HR / Candidate Review</option>
-                      <option value="Other">Other Custom Workflow</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="volume-select" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Monthly Email Volume</label>
-                    <select
-                      id="volume-select"
-                      value={formData.volume}
-                      onChange={(e) => setFormData({ ...formData, volume: e.target.value })}
-                      className="box-border w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-sm transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] focus:border-[color:var(--action)]"
-                    >
-                      <option value="Under 100">Under 100 emails/month</option>
-                      <option value="100 - 500">100 - 500 emails/month</option>
-                      <option value="500 - 2,500">500 - 2,500 emails/month</option>
-                      <option value="Over 2,500">Over 2,500 emails/month</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div ref={datePickerRef} className="space-y-1.5">
-                  <label htmlFor="consultation-date-trigger" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Consultation Date</label>
+    <div className="modal" role="presentation" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) handleClose();
+    }}>
+      <div className="modal__panel" role="dialog" aria-modal="true" aria-labelledby="demo-title" ref={dialogRef}>
+        <button type="button" className="icon-btn modal__close" onClick={handleClose} aria-label="Close">
+          <X size={20} />
+        </button>
+        {step === 1 ? (
+          <>
+            <h2 id="demo-title" className="display-m">Book a demo</h2>
+            <p className="modal__lead">Tell us the workflow you'd hand to an agent first. We'll show it running on your kind of email.</p>
+            <form className="form" onSubmit={handleSubmit}>
+              <div className="form__grid">
+                <Field label="Full name"><input required value={formData.name} onChange={(event) => setFormData({ ...formData, name: event.target.value })} autoComplete="name" placeholder="Full name" /></Field>
+                <Field label="Work email"><input required type="email" value={formData.email} onChange={(event) => setFormData({ ...formData, email: event.target.value })} autoComplete="email" placeholder="you@company.com" /></Field>
+                <Field label="Company"><input required value={formData.company} onChange={(event) => setFormData({ ...formData, company: event.target.value })} autoComplete="organization" placeholder="Acme Logistics" /></Field>
+                <Field label="First workflow">
+                  <select value={formData.workflow} onChange={(event) => setFormData({ ...formData, workflow: event.target.value })}>
+                    <option value="Operations">Operations and logistics</option>
+                    <option value="Finance">Finance and invoices</option>
+                    <option value="Sales">Sales and leads</option>
+                    <option value="Support">Customer support</option>
+                    <option value="HR">HR and hiring</option>
+                    <option value="Other">Something else</option>
+                  </select>
+                </Field>
+                <Field label="Monthly email volume" wide>
+                  <select value={formData.volume} onChange={(event) => setFormData({ ...formData, volume: event.target.value })}>
+                    {['Under 500 emails a month', '500 to 2,500', '2,500 to 10,000', 'More than 10,000'].map((volume) => <option key={volume}>{volume}</option>)}
+                  </select>
+                </Field>
+                <div ref={datePickerRef} className="ha-field">
+                  <label htmlFor="consultation-date-trigger" className="ha-field__label">Consultation Date</label>
                   <div className="relative">
                     <button
                       id="consultation-date-trigger"
                       type="button"
                       onClick={openDatePicker}
                       aria-expanded={isDatePickerOpen}
-                      className="box-border flex w-full items-center justify-between rounded-(--radius-sm) border px-(--space-3) py-2.5 text-left text-sm font-medium transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] focus:border-[color:var(--action)]"
+                      className="ha-input approved-picker"
                     >
                       <span className={formData.consultationDate ? '' : 'text-[color:var(--ink-muted)]'}>
                         {formatDisplayDate(formData.consultationDate)}
@@ -715,7 +658,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     </button>
 
                     {isDatePickerOpen && (
-                      <div className="site-overlay absolute left-0 right-0 top-full z-50 mt-(--space-2) box-border w-full max-w-[calc(100vw-2rem)] rounded-(--radius-md) border p-(--space-3) sm:p-(--space-4) border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
+                      <div className="approved-picker-popover absolute left-0 right-0 top-full z-50 mt-(--space-2) box-border w-full max-w-[calc(100vw-2rem)] rounded-(--radius-md) border p-(--space-3) sm:p-(--space-4) border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
                         <div className="flex items-center justify-between">
                           <button
                             type="button"
@@ -771,15 +714,15 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="consultation-time-trigger" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Consultation Time</label>
+                <div className="ha-field">
+                  <label htmlFor="consultation-time-trigger" className="ha-field__label">Consultation Time</label>
                   <div ref={timePickerRef} className="relative">
                     <button
                       id="consultation-time-trigger"
                       type="button"
                       onClick={openTimePicker}
                       aria-expanded={isTimePickerOpen}
-                      className="box-border w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-left text-sm transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] focus:border-[color:var(--action)]"
+                      className="ha-input approved-picker"
                     >
                       <span className={formData.consultationTime ? '' : 'text-[color:var(--ink-muted)]'}>
                         {formatDisplayTime(formData.consultationTime)}
@@ -787,7 +730,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     </button>
 
                     {isTimePickerOpen && (
-                      <div className="site-overlay absolute left-0 right-0 bottom-full z-30 mb-(--space-2) box-border w-full max-w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-(--radius-lg) border p-(--space-4) sm:left-auto sm:right-0 sm:w-[min(360px,calc(100vw-2rem))] sm:p-(--space-5) border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
+                      <div className="approved-picker-popover absolute left-0 right-0 bottom-full z-30 mb-(--space-2) box-border w-full max-w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-(--radius-lg) border p-(--space-4) sm:left-auto sm:right-0 sm:w-[min(360px,calc(100vw-2rem))] sm:p-(--space-5) border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
                         <div className="mb-(--space-3) text-center text-lg font-semibold text-[color:var(--ink)]">
                           Select time
                         </div>
@@ -885,118 +828,24 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     )}
                   </div>
                 </div>
-
-                <div className="space-y-1.5 sm:col-span-2">
-                  <label htmlFor="notes-textarea" className="text-xs font-bold font-mono text-[color:var(--ink-muted)]">Describe your use case (optional)</label>
-                  <textarea
-                    id="notes-textarea"
-                    rows={2}
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="e.g. We want an agent to read incoming vendor invoices, verify totals, and update the ERP status."
-                    className="box-border w-full rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-sm resize-none transition-colors duration-150 border-[color:var(--line)] bg-[color:var(--surface-100)] text-[color:var(--ink)] placeholder-slate-650 focus:border-[color:var(--action)]"
-                  />
-                </div>
+                <Field label="What should the agent do? (optional)" wide>
+                  <textarea rows={3} value={formData.notes} onChange={(event) => setFormData({ ...formData, notes: event.target.value })} placeholder="e.g. Read vendor invoices, check them against the PO, and update the ERP." />
+                </Field>
               </div>
-
-              <div id="demo-modal-footer" className="pt-2 flex flex-col gap-3">
-                {submitError && (
-                  <div className="rounded-(--radius-sm) border px-(--space-3) py-(--space-2) text-xs leading-normal border-[color:var(--blocked)] bg-[color:var(--blocked-tint)] text-[color:var(--blocked)]">
-                    {submitError}
-                  </div>
-                )}
-
-                <button
-                  id="submit-booking-btn"
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="ha-btn ha-btn--primary w-full"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="h-5 w-5 animate-spin rounded-(--radius-full) border-2 border-[color:var(--line)] border-t-transparent" />
-                      <span>Booking consultation...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Schedule Consultation</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </>
-                  )}
-                </button>
-
-                <div className="flex items-center justify-center gap-1.5 text-center text-[10px] sm:text-xs text-[color:var(--ink-muted)]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[color:var(--action)]" />
-                  <span>No credit card required. Data designed with enterprise-grade safeguards.</span>
-                </div>
-              </div>
+              {submitError && <p className="ha-field__error" role="alert">{submitError}</p>}
+              <button type="submit" className="ha-btn ha-btn--primary ha-btn--lg form__submit" disabled={isSubmitting}>{isSubmitting ? 'Booking consultation...' : 'Request a demo'}</button>
             </form>
-          ) : (
-            <div id="booking-success-view" className="py-(--space-5) text-center space-y-(--space-5)">
-              {bookingOutcome === 'success' ? (
-                <>
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-(--radius-full) bg-[color:var(--done-tint)] border border-[color:var(--done)]">
-                    <CheckCircle2 className="h-8 w-8 text-[color:var(--done)]" />
-                  </div>
-
-                  <div className="space-y-3">
-                    <h3 className="font-display text-2xl font-bold tracking-tight text-[color:var(--ink)]">
-                      Booking Confirmed
-                    </h3>
-                    <p className="mx-auto max-w-sm text-sm leading-normal text-[color:var(--ink-muted)]">
-                      Please check your email.
-                    </p>
-                  </div>
-
-                  <button
-                    id="success-close-btn"
-                    onClick={handleClose}
-                    className="w-full rounded-(--radius-md) border px-(--space-4) py-2.5 text-sm font-semibold transition-all cursor-pointer border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)] hover:text-[color:var(--ink)] hover:bg-[color:var(--surface-raised)]"
-                  >
-                    Return to Product Page
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-(--radius-full) bg-[color:var(--blocked-tint)] border border-[color:var(--blocked)]">
-                    <X className="h-8 w-8 text-[color:var(--blocked)]" />
-                  </div>
-
-                  <div className="space-y-3">
-                    <h3 className="font-display text-2xl font-bold tracking-tight text-[color:var(--ink)]">
-                      Something went wrong
-                    </h3>
-                    <p className="mx-auto max-w-sm text-sm leading-normal text-[color:var(--ink-muted)]">
-                      {submitError || 'Please try again.'}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col gap-3 sm:flex-row">
-                    <button
-                      id="retry-booking-btn"
-                      onClick={() => {
-                        setBookingOutcome('idle');
-                        setSubmitError('');
-                        setStep(1);
-                      }}
-                      className="flex-1 rounded-(--radius-md) bg-[color:var(--action)] px-(--space-4) py-2.5 text-sm font-semibold text-[color:var(--on-action)] transition-all hover:bg-[color:color-mix(in_srgb,var(--action)_90%,var(--on-action))] cursor-pointer"
-                    >
-                      Try Again
-                    </button>
-                    <button
-                      id="error-close-btn"
-                      onClick={handleClose}
-                      className="flex-1 rounded-(--radius-md) border px-(--space-4) py-2.5 text-sm font-semibold transition-all cursor-pointer border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)] hover:text-[color:var(--ink)] hover:bg-[color:var(--surface-raised)]"
-                    >
-                      Return to Product Page
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-        </motion.div>
+          </>
+        ) : (
+          <div className="modal__done">
+            {bookingOutcome === 'success' && <div className="modal__done-mark"><CheckCircle2 size={28} /></div>}
+            <h2 id="demo-title" className="display-m">{bookingOutcome === 'success' ? 'Booking Confirmed' : 'Something went wrong'}</h2>
+            <p role={bookingOutcome === 'error' ? 'alert' : undefined}>{bookingOutcome === 'success' ? 'Please check your email.' : submitError || 'Please try again.'}</p>
+            {bookingOutcome === 'error' && <button type="button" className="ha-btn ha-btn--primary" onClick={() => { setBookingOutcome('idle'); setSubmitError(''); setStep(1); }}>Try Again</button>}
+            <button type="button" className="ha-btn ha-btn--secondary" onClick={handleClose}>Return to Product Page</button>
+          </div>
+        )}
       </div>
-    </AnimatePresence>
+    </div>
   );
 }
