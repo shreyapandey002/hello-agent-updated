@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { X, Calendar, Sparkles, CheckCircle2, ArrowRight, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useTheme } from '../ThemeContext';
+import { Field } from '../website/approvedSite';
+import { X, Calendar, CheckCircle2, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface DemoModalProps {
   isOpen: boolean;
@@ -221,8 +220,6 @@ const extractErrorMessage = (body: string, fallback: string) => {
 };
 
 export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
   const todayDate = getTodayDateString();
 
   const [step, setStep] = useState<1 | 2>(1);
@@ -231,7 +228,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
     email: '',
     company: '',
     workflow: 'Operations',
-    volume: '100 - 500 emails/month',
+    volume: 'Under 500 emails a month',
     consultationDate: '',
     consultationTime: '',
     notes: ''
@@ -362,7 +359,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
       email: '',
       company: '',
       workflow: 'Operations',
-      volume: '100 - 500 emails/month',
+      volume: 'Under 500 emails a month',
       consultationDate: '',
       consultationTime: '',
       notes: ''
@@ -574,196 +571,99 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
           ? 'opacity-45'
           : 'opacity-25';
 
-    return `flex h-11 w-full shrink-0 snap-center items-center justify-center rounded-xl border text-sm font-semibold transition-all ${
+    return `flex h-11 w-full shrink-0 snap-center items-center justify-center rounded-(--radius-md) border text-sm font-semibold transition-all ${
       isSelected
-        ? 'border-blue-400/50 bg-blue-600 text-white shadow-sm'
-        : `${isDark ? 'border-transparent text-slate-400' : 'border-transparent text-slate-500'} ${opacityClass} hover:text-blue-500`
+        ? 'border-[color:var(--action)] bg-[color:var(--routed-tint)] text-[color:var(--routed)] '
+        : `border-transparent text-[color:var(--ink-muted)] ${opacityClass} hover:text-[color:var(--action)]`
     }`;
   };
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    const dialog = dialogRef.current;
+    const controls = (): HTMLElement[] => Array.from<HTMLElement>(dialog?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]') ?? []);
+    document.body.style.overflow = 'hidden';
+    controls()[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') handleClose();
+      if (event.key !== 'Tab') return;
+      const items = controls();
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        items.at(-1)?.focus();
+      } else if (!event.shiftKey && document.activeElement === items.at(-1)) {
+        event.preventDefault();
+        items[0]?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <AnimatePresence>
-      <div id="demo-modal-container" className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:items-center">
-        {/* Backdrop */}
-        <motion.div
-          id="demo-modal-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={handleClose}
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
-        />
-
-        {/* Modal Window */}
-        <motion.div
-          id="demo-modal-window"
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className={`relative mx-4 box-border w-[calc(100%-2rem)] max-w-xl max-h-[calc(100vh-40px)] overflow-y-auto rounded-2xl border p-5 shadow-2xl transition-colors duration-300 z-10 sm:p-10 ${
-            isDark 
-              ? 'bg-slate-900 border-slate-800 text-white shadow-black/80 ring-1 ring-blue-500/10' 
-              : 'bg-white border-slate-200 text-slate-800 shadow-slate-300/40'
-          }`}
-        >
-          {/* Close button */}
-          <button
-            id="close-modal-btn"
-            onClick={handleClose}
-            className={`absolute top-4 right-4 transition-colors focus:outline-none cursor-pointer ${
-              isDark ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-950'
-            }`}
-            aria-label="Close modal"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          {step === 1 ? (
-            <form id="demo-booking-form" onSubmit={handleSubmit} className="space-y-5">
-              <div id="demo-modal-header" className="space-y-1.5">
-                <div className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest font-mono border ${
-                  isDark 
-                    ? 'bg-blue-950/80 border-blue-500/30 text-blue-400' 
-                    : 'bg-blue-50 border-blue-200 text-blue-600'
-                }`}>
-                  <Sparkles className="h-3 w-3" />
-                  <span>SaaS Enterprise Demo</span>
-                </div>
-                <h3 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                  Book a Hello Agent demo
-                </h3>
-                <p className={`max-w-full break-words text-xs leading-relaxed sm:text-sm ${isDark ? 'text-slate-450' : 'text-slate-500'}`}>
-                  Let us show you how to automate your specific email-heavy workflows with absolute precision.
-                </p>
-              </div>
-
-              <div id="demo-form-fields" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <label htmlFor="name-input" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Full Name</label>
-                  <input
-                    id="name-input"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Aditi Jha"
-                    className={`box-border w-full rounded-lg border px-3 py-2 text-sm focus:outline-none transition-colors duration-300 ${
-                      isDark 
-                        ? 'border-slate-800 bg-slate-950 text-white placeholder-slate-650 focus:border-blue-500' 
-                        : 'border-slate-200 bg-slate-50 text-slate-800 placeholder-slate-450 focus:border-blue-600'
-                    }`}
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="email-input" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Work Email</label>
-                  <input
-                    id="email-input"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="you@company.com"
-                    className={`box-border w-full rounded-lg border px-3 py-2 text-sm focus:outline-none transition-colors duration-300 ${
-                      isDark 
-                        ? 'border-slate-800 bg-slate-950 text-white placeholder-slate-650 focus:border-blue-500' 
-                        : 'border-slate-200 bg-slate-50 text-slate-800 placeholder-slate-450 focus:border-blue-600'
-                    }`}
-                  />
-                </div>
-
-                <div className="space-y-1.5 sm:col-span-2">
-                  <label htmlFor="company-input" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Company Name</label>
-                  <input
-                    id="company-input"
-                    type="text"
-                    required
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="Acme Logistics or Global Corp"
-                    className={`box-border w-full rounded-lg border px-3 py-2 text-sm focus:outline-none transition-colors duration-300 ${
-                      isDark 
-                        ? 'border-slate-800 bg-slate-950 text-white placeholder-slate-650 focus:border-blue-500' 
-                        : 'border-slate-200 bg-slate-50 text-slate-800 placeholder-slate-450 focus:border-blue-600'
-                    }`}
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:col-span-2 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <label htmlFor="workflow-select" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Primary Email Workflow</label>
-                    <select
-                      id="workflow-select"
-                      value={formData.workflow}
-                      onChange={(e) => setFormData({ ...formData, workflow: e.target.value })}
-                      className={`box-border w-full rounded-lg border px-3 py-2 text-sm focus:outline-none transition-colors duration-300 ${
-                        isDark 
-                          ? 'border-slate-800 bg-slate-950 text-white focus:border-blue-500' 
-                          : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-600'
-                      }`}
-                    >
-                      <option value="Operations">Operations / Logistics</option>
-                      <option value="Support">Customer Support</option>
-                      <option value="Sales">Sales Vetting & Leads</option>
-                      <option value="Finance">Finance / Invoices</option>
-                      <option value="HR">HR / Candidate Review</option>
-                      <option value="Other">Other Custom Workflow</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="volume-select" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Monthly Email Volume</label>
-                    <select
-                      id="volume-select"
-                      value={formData.volume}
-                      onChange={(e) => setFormData({ ...formData, volume: e.target.value })}
-                      className={`box-border w-full rounded-lg border px-3 py-2 text-sm focus:outline-none transition-colors duration-300 ${
-                        isDark 
-                          ? 'border-slate-800 bg-slate-950 text-white focus:border-blue-500' 
-                          : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-600'
-                      }`}
-                    >
-                      <option value="Under 100">Under 100 emails/month</option>
-                      <option value="100 - 500">100 - 500 emails/month</option>
-                      <option value="500 - 2,500">500 - 2,500 emails/month</option>
-                      <option value="Over 2,500">Over 2,500 emails/month</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div ref={datePickerRef} className="space-y-1.5">
-                  <label htmlFor="consultation-date-trigger" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Consultation Date</label>
+    <div className="modal" role="presentation" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) handleClose();
+    }}>
+      <div className="modal__panel" role="dialog" aria-modal="true" aria-labelledby="demo-title" ref={dialogRef}>
+        <button type="button" className="icon-btn modal__close" onClick={handleClose} aria-label="Close">
+          <X size={20} />
+        </button>
+        {step === 1 ? (
+          <>
+            <h2 id="demo-title" className="display-m">Book a demo</h2>
+            <p className="modal__lead">Tell us the workflow you'd hand to an agent first. We'll show it running on your kind of email.</p>
+            <form className="form" onSubmit={handleSubmit}>
+              <div className="form__grid">
+                <Field label="Full name"><input required value={formData.name} onChange={(event) => setFormData({ ...formData, name: event.target.value })} autoComplete="name" placeholder="Full name" /></Field>
+                <Field label="Work email"><input required type="email" value={formData.email} onChange={(event) => setFormData({ ...formData, email: event.target.value })} autoComplete="email" placeholder="you@company.com" /></Field>
+                <Field label="Company"><input required value={formData.company} onChange={(event) => setFormData({ ...formData, company: event.target.value })} autoComplete="organization" placeholder="Acme Logistics" /></Field>
+                <Field label="First workflow">
+                  <select value={formData.workflow} onChange={(event) => setFormData({ ...formData, workflow: event.target.value })}>
+                    <option value="Operations">Operations and logistics</option>
+                    <option value="Finance">Finance and invoices</option>
+                    <option value="Sales">Sales and leads</option>
+                    <option value="Support">Customer support</option>
+                    <option value="HR">HR and hiring</option>
+                    <option value="Other">Something else</option>
+                  </select>
+                </Field>
+                <Field label="Monthly email volume" wide>
+                  <select value={formData.volume} onChange={(event) => setFormData({ ...formData, volume: event.target.value })}>
+                    {['Under 500 emails a month', '500 to 2,500', '2,500 to 10,000', 'More than 10,000'].map((volume) => <option key={volume}>{volume}</option>)}
+                  </select>
+                </Field>
+                <div ref={datePickerRef} className="ha-field">
+                  <label htmlFor="consultation-date-trigger" className="ha-field__label">Consultation Date</label>
                   <div className="relative">
                     <button
                       id="consultation-date-trigger"
                       type="button"
                       onClick={openDatePicker}
                       aria-expanded={isDatePickerOpen}
-                      className={`box-border flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left text-sm font-medium focus:outline-none transition-colors duration-300 ${
-                        isDark
-                          ? 'border-slate-800 bg-slate-950 text-white focus:border-blue-500'
-                          : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-600'
-                      }`}
+                      className="ha-input approved-picker"
                     >
-                      <span className={formData.consultationDate ? '' : isDark ? 'text-slate-650' : 'text-slate-450'}>
+                      <span className={formData.consultationDate ? '' : 'text-[color:var(--ink-muted)]'}>
                         {formatDisplayDate(formData.consultationDate)}
                       </span>
-                      <Calendar className="h-4 w-4 text-blue-500" />
+                      <Calendar className="h-4 w-4 text-[color:var(--action)]" />
                     </button>
 
                     {isDatePickerOpen && (
-                      <div className={`absolute left-0 right-0 top-full z-50 mt-2 box-border w-full max-w-[calc(100vw-2rem)] rounded-2xl border p-3 shadow-2xl sm:p-4 ${
-                        isDark
-                          ? 'border-slate-800 bg-slate-950 text-white shadow-black/80 ring-1 ring-blue-500/10'
-                          : 'border-slate-200 bg-white text-slate-800 shadow-slate-300/50'
-                      }`}>
+                      <div className="approved-picker-popover absolute left-0 right-0 top-full z-50 mt-(--space-2) box-border w-full max-w-[calc(100vw-2rem)] rounded-(--radius-md) border p-(--space-3) sm:p-(--space-4) border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
                         <div className="flex items-center justify-between">
                           <button
                             type="button"
                             onClick={() => changeCalendarMonth(-1)}
-                            className={`rounded-lg p-2 transition-colors ${isDark ? 'hover:bg-slate-900' : 'hover:bg-slate-100'}`}
+                            className="rounded-(--radius-sm) p-(--space-2) transition-colors hover:bg-[color:var(--surface-raised)]"
                             aria-label="Previous month"
                           >
                             <ChevronLeft className="h-4 w-4" />
@@ -774,14 +674,14 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                           <button
                             type="button"
                             onClick={() => changeCalendarMonth(1)}
-                            className={`rounded-lg p-2 transition-colors ${isDark ? 'hover:bg-slate-900' : 'hover:bg-slate-100'}`}
+                            className="rounded-(--radius-sm) p-(--space-2) transition-colors hover:bg-[color:var(--surface-raised)]"
                             aria-label="Next month"
                           >
                             <ChevronRight className="h-4 w-4" />
                           </button>
                         </div>
 
-                        <div className="mt-3 grid grid-cols-7 gap-1 text-center text-[10px] font-mono font-semibold uppercase tracking-widest text-slate-400">
+                        <div className="mt-(--space-3) grid grid-cols-7 gap-(--space-1) text-center text-[10px] font-mono font-semibold text-[color:var(--ink-muted)]">
                           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day) => (
                             <span key={day}>{day}</span>
                           ))}
@@ -798,12 +698,10 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                                 type="button"
                                 disabled={isDisabled}
                                 onClick={() => selectDate(day.value)}
-                                className={`h-9 rounded-lg text-sm font-medium transition-all ${
+                                className={`h-9 rounded-(--radius-sm) text-sm font-medium transition-all ${
                                   isSelected
-                                    ? 'bg-blue-600 text-white'
-                                    : isDark
-                                      ? 'text-slate-200 hover:bg-slate-900'
-                                      : 'text-slate-700 hover:bg-slate-100'
+                                    ? 'bg-[color:var(--action)] text-[color:var(--on-action)]'
+                                    : 'text-[color:var(--ink)] hover:bg-[color:var(--surface-raised)]'
                                 } ${isDisabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'}`}
                               >
                                 {parseDateValue(day.value).getDate()}
@@ -816,53 +714,41 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="consultation-time-trigger" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Consultation Time</label>
+                <div className="ha-field">
+                  <label htmlFor="consultation-time-trigger" className="ha-field__label">Consultation Time</label>
                   <div ref={timePickerRef} className="relative">
                     <button
                       id="consultation-time-trigger"
                       type="button"
                       onClick={openTimePicker}
                       aria-expanded={isTimePickerOpen}
-                      className={`box-border w-full rounded-lg border px-3 py-2 text-left text-sm focus:outline-none transition-colors duration-300 ${
-                        isDark 
-                          ? 'border-slate-800 bg-slate-950 text-white focus:border-blue-500' 
-                          : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-600'
-                      }`}
+                      className="ha-input approved-picker"
                     >
-                      <span className={formData.consultationTime ? '' : isDark ? 'text-slate-650' : 'text-slate-450'}>
+                      <span className={formData.consultationTime ? '' : 'text-[color:var(--ink-muted)]'}>
                         {formatDisplayTime(formData.consultationTime)}
                       </span>
                     </button>
 
                     {isTimePickerOpen && (
-                      <div className={`absolute left-0 right-0 bottom-full z-30 mb-2 box-border w-full max-w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-3xl border p-4 shadow-2xl sm:left-auto sm:right-0 sm:w-[min(360px,calc(100vw-2rem))] sm:p-5 ${
-                        isDark
-                          ? 'border-slate-800 bg-slate-950 text-white shadow-black/80 ring-1 ring-blue-500/10'
-                          : 'border-slate-200 bg-white text-slate-800 shadow-slate-300/50'
-                      }`}>
-                        <div className={`mb-3 text-center text-lg font-semibold ${isDark ? 'text-white' : 'text-slate-800'}`}>
+                      <div className="approved-picker-popover absolute left-0 right-0 bottom-full z-30 mb-(--space-2) box-border w-full max-w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-(--radius-lg) border p-(--space-4) sm:left-auto sm:right-0 sm:w-[min(360px,calc(100vw-2rem))] sm:p-(--space-5) border-[color:var(--line)] bg-[color:var(--surface-raised)] text-[color:var(--ink)]">
+                        <div className="mb-(--space-3) text-center text-lg font-semibold text-[color:var(--ink)]">
                           Select time
                         </div>
 
-                        <div className="grid grid-cols-3 gap-2 px-1 pb-2 text-center text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">
+                        <div className="grid grid-cols-3 gap-(--space-2) px-(--space-1) pb-(--space-2) text-center text-[10px] font-mono font-bold text-[color:var(--ink-muted)]">
                           <span>Hour</span>
                           <span>Minute</span>
                           <span>AM/PM</span>
                         </div>
 
                         <div className="relative">
-                          <div className={`pointer-events-none absolute left-0 right-0 top-1/2 z-0 h-11 -translate-y-1/2 rounded-2xl border ${
-                            isDark ? 'border-blue-500/25 bg-blue-500/10' : 'border-blue-200 bg-blue-50'
-                          }`} />
+                          <div className="pointer-events-none absolute left-0 right-0 top-1/2 z-0 h-11 -translate-y-1/2 rounded-(--radius-md) border border-[color:var(--action)] bg-[color:var(--routed-tint)]" />
 
                           <div className="relative z-10 grid grid-cols-3 gap-2">
                             <div
                               ref={hourWheelRef}
                               onScroll={() => handleWheelScroll(hourWheelRef.current, getAllowedHourOptions(draftTime.period as 'AM' | 'PM'), 'hour')}
-                              className={`time-wheel-scroll min-w-0 h-[176px] snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-xl px-1 py-[66px] ${
-                                isDark ? 'bg-slate-900/80' : 'bg-slate-50'
-                              }`}
+                              className="time-wheel-scroll min-w-0 h-[176px] snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-(--radius-md) px-(--space-1) py-[66px] bg-[color:var(--surface-raised)]"
                             >
                               {getAllowedHourOptions(draftTime.period as 'AM' | 'PM').map((hour, index) => {
                                 const selectedIndex = getAllowedHourOptions(draftTime.period as 'AM' | 'PM').indexOf(draftTime.hour);
@@ -882,9 +768,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                             <div
                               ref={minuteWheelRef}
                               onScroll={() => handleWheelScroll(minuteWheelRef.current, getAllowedMinuteOptions(draftTime.hour, draftTime.period as 'AM' | 'PM'), 'minute')}
-                              className={`time-wheel-scroll min-w-0 h-[176px] snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-xl px-1 py-[66px] ${
-                                isDark ? 'bg-slate-900/80' : 'bg-slate-50'
-                              }`}
+                              className="time-wheel-scroll min-w-0 h-[176px] snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-(--radius-md) px-(--space-1) py-[66px] bg-[color:var(--surface-raised)]"
                             >
                               {getAllowedMinuteOptions(draftTime.hour, draftTime.period as 'AM' | 'PM').map((minute, index) => {
                                 const selectedIndex = getAllowedMinuteOptions(draftTime.hour, draftTime.period as 'AM' | 'PM').indexOf(draftTime.minute);
@@ -904,9 +788,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                             <div
                               ref={periodWheelRef}
                               onScroll={() => handleWheelScroll(periodWheelRef.current, timePickerPeriods, 'period')}
-                              className={`time-wheel-scroll min-w-0 h-[176px] snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-xl px-1 py-[66px] ${
-                                isDark ? 'bg-slate-900/80' : 'bg-slate-50'
-                              }`}
+                              className="time-wheel-scroll min-w-0 h-[176px] snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-(--radius-md) px-(--space-1) py-[66px] bg-[color:var(--surface-raised)]"
                             >
                               {timePickerPeriods.map((period, index) => {
                                 const selectedIndex = timePickerPeriods.indexOf(draftTime.period);
@@ -924,32 +806,20 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                             </div>
                           </div>
 
-                          <div className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-14 rounded-t-xl bg-gradient-to-b ${
-                            isDark ? 'from-slate-950 via-slate-950/90 to-slate-950/0' : 'from-white via-white/90 to-white/0'
-                          }`} />
-                          <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 rounded-b-xl bg-gradient-to-t ${
-                            isDark ? 'from-slate-950 via-slate-950/90 to-slate-950/0' : 'from-white via-white/90 to-white/0'
-                          }`} />
                         </div>
 
-                        <div className={`mt-4 flex items-center justify-end gap-2 border-t pt-3 ${
-                          isDark ? 'border-slate-800' : 'border-slate-200'
-                        }`}>
+                        <div className="mt-(--space-4) flex items-center justify-end gap-(--space-2) border-t pt-(--space-3) border-[color:var(--line)]">
                           <button
                             type="button"
                             onClick={() => setIsTimePickerOpen(false)}
-                            className={`rounded-lg border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                              isDark
-                                ? 'border-slate-800 text-slate-300 hover:bg-slate-900 hover:text-white'
-                                : 'border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                            }`}
+                            className="rounded-(--radius-sm) border px-(--space-4) py-(--space-2) text-xs font-semibold transition-colors cursor-pointer border-[color:var(--line)] text-[color:var(--ink-muted)] hover:bg-[color:var(--surface-raised)] hover:text-[color:var(--ink)]"
                           >
                             Cancel
                           </button>
                           <button
                             type="button"
                             onClick={saveTimePicker}
-                            className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-blue-700 cursor-pointer"
+                            className="rounded-(--radius-sm) bg-[color:var(--action)] px-(--space-4) py-(--space-2) text-xs font-bold text-[color:var(--on-action)] transition-colors hover:bg-[color:color-mix(in_srgb,var(--action)_90%,var(--on-action))] cursor-pointer"
                           >
                             Save
                           </button>
@@ -958,134 +828,24 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
                     )}
                   </div>
                 </div>
-
-                <div className="space-y-1.5 sm:col-span-2">
-                  <label htmlFor="notes-textarea" className={`text-xs font-bold uppercase tracking-wider font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Describe your use case (optional)</label>
-                  <textarea
-                    id="notes-textarea"
-                    rows={2}
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="e.g. We want an agent to read incoming vendor invoices, verify totals, and update the ERP status."
-                    className={`box-border w-full rounded-lg border px-3 py-2 text-sm focus:outline-none resize-none transition-colors duration-300 ${
-                      isDark 
-                        ? 'border-slate-800 bg-slate-950 text-white placeholder-slate-650 focus:border-blue-500' 
-                        : 'border-slate-200 bg-slate-50 text-slate-800 placeholder-slate-450 focus:border-blue-600'
-                    }`}
-                  />
-                </div>
+                <Field label="What should the agent do? (optional)" wide>
+                  <textarea rows={3} value={formData.notes} onChange={(event) => setFormData({ ...formData, notes: event.target.value })} placeholder="e.g. Read vendor invoices, check them against the PO, and update the ERP." />
+                </Field>
               </div>
-
-              <div id="demo-modal-footer" className="pt-2 flex flex-col gap-3">
-                {submitError && (
-                  <div className={`rounded-lg border px-3 py-2 text-xs leading-normal ${
-                    isDark
-                      ? 'border-red-500/30 bg-red-950/40 text-red-200'
-                      : 'border-red-200 bg-red-50 text-red-700'
-                  }`}>
-                    {submitError}
-                  </div>
-                )}
-
-                <button
-                  id="submit-booking-btn"
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm py-3 px-4 shadow-md transition-all disabled:opacity-70 cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                      <span>Booking consultation...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Schedule Consultation</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </>
-                  )}
-                </button>
-
-                <div className="flex items-center justify-center gap-1.5 text-center text-[10px] sm:text-xs text-slate-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
-                  <span>No credit card required. Data designed with enterprise-grade safeguards.</span>
-                </div>
-              </div>
+              {submitError && <p className="ha-field__error" role="alert">{submitError}</p>}
+              <button type="submit" className="ha-btn ha-btn--primary ha-btn--lg form__submit" disabled={isSubmitting}>{isSubmitting ? 'Booking consultation...' : 'Request a demo'}</button>
             </form>
-          ) : (
-            <div id="booking-success-view" className="py-6 text-center space-y-6">
-              {bookingOutcome === 'success' ? (
-                <>
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-400/30">
-                    <CheckCircle2 className="h-8 w-8 text-emerald-400" />
-                  </div>
-
-                  <div className="space-y-3">
-                    <h3 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                      Booking Confirmed
-                    </h3>
-                    <p className={`mx-auto max-w-sm text-sm leading-normal ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                      Please check your email.
-                    </p>
-                  </div>
-
-                  <button
-                    id="success-close-btn"
-                    onClick={handleClose}
-                    className={`w-full rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
-                      isDark
-                        ? 'border-slate-800 bg-slate-900 text-slate-200 hover:text-white hover:bg-slate-850'
-                        : 'border-slate-200 bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-150'
-                    }`}
-                  >
-                    Return to Product Page
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10 border border-red-400/30">
-                    <X className="h-8 w-8 text-red-400" />
-                  </div>
-
-                  <div className="space-y-3">
-                    <h3 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                      Something went wrong
-                    </h3>
-                    <p className={`mx-auto max-w-sm text-sm leading-normal ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                      {submitError || 'Please try again.'}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col gap-3 sm:flex-row">
-                    <button
-                      id="retry-booking-btn"
-                      onClick={() => {
-                        setBookingOutcome('idle');
-                        setSubmitError('');
-                        setStep(1);
-                      }}
-                      className="flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-blue-700 cursor-pointer"
-                    >
-                      Try Again
-                    </button>
-                    <button
-                      id="error-close-btn"
-                      onClick={handleClose}
-                      className={`flex-1 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
-                        isDark
-                          ? 'border-slate-800 bg-slate-900 text-slate-200 hover:text-white hover:bg-slate-850'
-                          : 'border-slate-200 bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-150'
-                      }`}
-                    >
-                      Return to Product Page
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-        </motion.div>
+          </>
+        ) : (
+          <div className="modal__done">
+            {bookingOutcome === 'success' && <div className="modal__done-mark"><CheckCircle2 size={28} /></div>}
+            <h2 id="demo-title" className="display-m">{bookingOutcome === 'success' ? 'Booking Confirmed' : 'Something went wrong'}</h2>
+            <p role={bookingOutcome === 'error' ? 'alert' : undefined}>{bookingOutcome === 'success' ? 'Please check your email.' : submitError || 'Please try again.'}</p>
+            {bookingOutcome === 'error' && <button type="button" className="ha-btn ha-btn--primary" onClick={() => { setBookingOutcome('idle'); setSubmitError(''); setStep(1); }}>Try Again</button>}
+            <button type="button" className="ha-btn ha-btn--secondary" onClick={handleClose}>Return to Product Page</button>
+          </div>
+        )}
       </div>
-    </AnimatePresence>
+    </div>
   );
 }

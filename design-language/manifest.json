@@ -1,0 +1,702 @@
+{
+  "manifestVersion": 3,
+  "name": "Hello Agent",
+  "namespace": "HelloAgent",
+  "files": [
+    "Audit-Log.md",
+    "Brand-Strategy.md",
+    "assets/Exports/README.md",
+    "assets/Icons/README.md",
+    "assets/Logos/README.md",
+    "assets/Patterns/README.md",
+    "assets/Social/README.md",
+    "components/AddressPill/README.md",
+    "components/AgentGlyph/README.md",
+    "components/AgentSignature/README.md",
+    "components/AssetKit/README.md",
+    "components/Button/README.md",
+    "components/ConversationRow/README.md",
+    "components/DomainSetup/README.md",
+    "components/EmailSignature/README.md",
+    "components/EmptyState/README.md",
+    "components/FeaturePanels/README.md",
+    "components/Icons/README.md",
+    "components/Input/README.md",
+    "components/LandingHero/README.md",
+    "components/Logo/README.md",
+    "components/Mailbox/README.md",
+    "components/PolicyDecision/README.md",
+    "components/PolicyRules/README.md",
+    "components/ReplyHeadline/README.md",
+    "components/RoutingNote/README.md",
+    "components/StatusPill/README.md",
+    "components/Tabs/README.md",
+    "components/Toggle/README.md",
+    "components/bundle.css",
+    "fonts/Archivo-Variable.woff2",
+    "fonts/ArchivoCondensed-Black.woff2",
+    "fonts/ArchivoExpanded-ExtraBold.woff2",
+    "fonts/ArchivoExpanded-SemiBold.woff2",
+    "fonts/MartianMono-Variable.woff2",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "AddressPill",
+      "group": "Identity",
+      "summary": "Every email address and domain in address mono, so it can be read character by character."
+    },
+    {
+      "name": "AgentGlyph",
+      "group": "Identity",
+      "summary": "Each agent's identity: a rounded square in its agent colour with its initial."
+    },
+    {
+      "name": "AgentSignature",
+      "group": "Email",
+      "summary": "The footer every agent reply carries, so recipients know who answered and that it was an agent."
+    },
+    {
+      "name": "AssetKit",
+      "group": "Brand",
+      "summary": "Reference page: every file in the brand kit and where it goes.",
+      "page": true
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Buttons are pills; the primary button is the signing pen, so there is one per view."
+    },
+    {
+      "name": "ConversationRow",
+      "group": "Mailbox",
+      "summary": "One thread in the mailbox list, in two lines: what was asked, then what happened."
+    },
+    {
+      "name": "DomainSetup",
+      "group": "Custom domains",
+      "summary": "The custom-domain setup table: the DNS records a customer adds, with copy buttons and live status."
+    },
+    {
+      "name": "EmailSignature",
+      "group": "Email",
+      "summary": "The email-client-safe version of AgentSignature, for the replies agents actually send."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "Empty states for queues and lists."
+    },
+    {
+      "name": "FeaturePanels",
+      "group": "Applications",
+      "summary": "Reference section: one panel per MVP feature, each on the colour that means it.",
+      "page": true
+    },
+    {
+      "name": "Icons",
+      "group": "Brand",
+      "summary": "The Hello Agent icon set: 20 line icons on a 24px grid, 1.75 stroke, round caps and joins."
+    },
+    {
+      "name": "Input",
+      "group": "Forms",
+      "summary": "Text inputs, search and mono values, each with a label above."
+    },
+    {
+      "name": "LandingHero",
+      "group": "Applications",
+      "summary": "Reference screen: the helloagent.email hero on brand.",
+      "page": true
+    },
+    {
+      "name": "Logo",
+      "group": "Brand",
+      "summary": "The landing h: lowercase \"hello agent\" in Archivo Expanded ExtraBold, where the first h's leg lands as an arrow below the baseline."
+    },
+    {
+      "name": "Mailbox",
+      "group": "Applications",
+      "summary": "Reference screen: the mailbox opening on Needs you, with outcome-led rows, agent glyphs, a routing note and an approval card.",
+      "page": true
+    },
+    {
+      "name": "PolicyDecision",
+      "group": "Governance",
+      "summary": "A governance decision card: waiting for approval, blocked, or allowed."
+    },
+    {
+      "name": "PolicyRules",
+      "group": "Governance",
+      "summary": "The governance rule list: each row says, in plain words, what an agent wants to do and what happens."
+    },
+    {
+      "name": "ReplyHeadline",
+      "group": "Signature",
+      "summary": "The signature device: a headline written as a reply, with the agent's answer and its timestamp underneath."
+    },
+    {
+      "name": "RoutingNote",
+      "group": "Status",
+      "summary": "Shows where an email arrived, which agent took it, and why."
+    },
+    {
+      "name": "StatusPill",
+      "group": "Status",
+      "summary": "The status vocabulary, led by the outcome: a coloured dot and a sentence-case phrase."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Segmented pill tabs for filtering lists (All, Needs you, Routed, Held)."
+    },
+    {
+      "name": "Toggle",
+      "group": "Forms",
+      "summary": "A switch for settings that take effect immediately (screening on, observation mode)."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "helloagent-lockup.svg",
+        "helloagent-lockup-paper.svg",
+        "helloagent-lockup-black.svg",
+        "helloagent-lockup-white.svg",
+        "helloagent-stacked.svg",
+        "helloagent-stacked-paper.svg",
+        "helloagent-mark.svg",
+        "helloagent-mark-paper.svg",
+        "helloagent-mark-black.svg",
+        "helloagent-mark-white.svg",
+        "helloagent-app-icon.svg",
+        "helloagent-favicon.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/helloagent-lockup.svg",
+          "id": "e3fc1c75542450d8105a155e653fc6ce"
+        },
+        {
+          "path": "assets/Logos/helloagent-lockup-paper.svg",
+          "id": "72677a706d5f4e7d1d27ff6e2586a59c"
+        },
+        {
+          "path": "assets/Logos/helloagent-lockup-black.svg",
+          "id": "0dc2902567115652276d01ae305d94e6"
+        },
+        {
+          "path": "assets/Logos/helloagent-lockup-white.svg",
+          "id": "4eedb076d660758b598a3dd0087e299e"
+        },
+        {
+          "path": "assets/Logos/helloagent-stacked.svg",
+          "id": "4dea3399a5b4875fee946562c344c184"
+        },
+        {
+          "path": "assets/Logos/helloagent-stacked-paper.svg",
+          "id": "fa7f15b6e99eb054cde59e628811b7e2"
+        },
+        {
+          "path": "assets/Logos/helloagent-mark.svg",
+          "id": "c7fc39b732b0e31771556281cc959138"
+        },
+        {
+          "path": "assets/Logos/helloagent-mark-paper.svg",
+          "id": "7df635fe10b47441ec7531bb0ebbe7d4"
+        },
+        {
+          "path": "assets/Logos/helloagent-mark-black.svg",
+          "id": "07530f47aafa858388c9f980647a80c6"
+        },
+        {
+          "path": "assets/Logos/helloagent-mark-white.svg",
+          "id": "a6ec71678eb0bf9633d3af8e34b729ad"
+        },
+        {
+          "path": "assets/Logos/helloagent-app-icon.svg",
+          "id": "26cd83e761bd36b98cc73a24beadf4eb"
+        },
+        {
+          "path": "assets/Logos/helloagent-favicon.svg",
+          "id": "b92995908fd7e308d14186613a2eb5cd"
+        }
+      ]
+    },
+    {
+      "name": "Exports",
+      "tile": "s",
+      "order": [
+        "apple-touch-icon-180.png",
+        "favicon-16.png",
+        "favicon-32.png",
+        "favicon-48.png",
+        "icon-192.png",
+        "icon-512.png",
+        "lockup-email-336x48@2x.png",
+        "lockup-paper-email-336x48@2x.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Exports/apple-touch-icon-180.png",
+          "id": "2f5199401328a49f88d230afdc4da580"
+        },
+        {
+          "path": "assets/Exports/favicon-16.png",
+          "id": "c09f50ad3d804aeb9e51254b0b1308fb"
+        },
+        {
+          "path": "assets/Exports/favicon-32.png",
+          "id": "1d5785e8ad3a98a072ccd3ed68e724de"
+        },
+        {
+          "path": "assets/Exports/favicon-48.png",
+          "id": "f5e35ce75822a551a28e5192f84ad85a"
+        },
+        {
+          "path": "assets/Exports/icon-192.png",
+          "id": "6202d379cefc3897ddbcd611612d1663"
+        },
+        {
+          "path": "assets/Exports/icon-512.png",
+          "id": "7e3648c6918c376083cf2747d94e7207"
+        },
+        {
+          "path": "assets/Exports/lockup-email-336x48@2x.png",
+          "id": "07c34e0943853872cb76a3082368eeb6"
+        },
+        {
+          "path": "assets/Exports/lockup-paper-email-336x48@2x.png",
+          "id": "22dc9c9ef65cf8042418476ed4a32176"
+        }
+      ]
+    },
+    {
+      "name": "Social",
+      "tile": "l",
+      "order": [
+        "linkedin-banner-1584x396.png",
+        "og-image-1200x630.png",
+        "social-avatar-400.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Social/linkedin-banner-1584x396.png",
+          "id": "eb5f7f48d719624ee5ffec067759ddd5"
+        },
+        {
+          "path": "assets/Social/og-image-1200x630.png",
+          "id": "73796eabd5fcf909d42a653bc65c2463"
+        },
+        {
+          "path": "assets/Social/social-avatar-400.png",
+          "id": "963c3f7a108e0212a2373b5b838c64fd"
+        }
+      ]
+    },
+    {
+      "name": "Icons",
+      "tile": "xs",
+      "order": [
+        "agent.svg",
+        "approve.svg",
+        "attachment.svg",
+        "blocked.svg",
+        "check.svg",
+        "clock.svg",
+        "copy.svg",
+        "domain.svg",
+        "filter.svg",
+        "forward.svg",
+        "held.svg",
+        "inbox.svg",
+        "landing.svg",
+        "needs-you.svg",
+        "policy.svg",
+        "reply.svg",
+        "routed.svg",
+        "search.svg",
+        "settings.svg",
+        "warning.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons/agent.svg",
+          "id": "e14a00fe36dc799c884bba960843de6e"
+        },
+        {
+          "path": "assets/Icons/approve.svg",
+          "id": "2b04f72d4145e44fbc683be64ea05820"
+        },
+        {
+          "path": "assets/Icons/attachment.svg",
+          "id": "e34990b831caae724176ba4c2f2a30bd"
+        },
+        {
+          "path": "assets/Icons/blocked.svg",
+          "id": "088ab96910ae0844f3dd4bb3204afbf3"
+        },
+        {
+          "path": "assets/Icons/check.svg",
+          "id": "48d1b60bde19857f6d22177297499f73"
+        },
+        {
+          "path": "assets/Icons/clock.svg",
+          "id": "d787fcab6081cee41c8da67714ab422b"
+        },
+        {
+          "path": "assets/Icons/copy.svg",
+          "id": "b7c6470fbdfa751ca2432aefa642a698"
+        },
+        {
+          "path": "assets/Icons/domain.svg",
+          "id": "cda4077dea6f1d32f82ebee4c479353a"
+        },
+        {
+          "path": "assets/Icons/filter.svg",
+          "id": "828e852efc7c695b2a0d5b60b16934c2"
+        },
+        {
+          "path": "assets/Icons/forward.svg",
+          "id": "7730278af497fc2788e495330cad7ab0"
+        },
+        {
+          "path": "assets/Icons/held.svg",
+          "id": "35bb2172e2698f004bdf94028e5c0c7d"
+        },
+        {
+          "path": "assets/Icons/inbox.svg",
+          "id": "e7d7205bb6adce6fe11af19fcba2d7ee"
+        },
+        {
+          "path": "assets/Icons/landing.svg",
+          "id": "508e98ffad09d426380862610c6a1ed6"
+        },
+        {
+          "path": "assets/Icons/needs-you.svg",
+          "id": "b240f086be043efb9f3a948b4861e939"
+        },
+        {
+          "path": "assets/Icons/policy.svg",
+          "id": "810429c348d4d10dacfa65c1338cb61d"
+        },
+        {
+          "path": "assets/Icons/reply.svg",
+          "id": "a2fc3db926d783a72c27cd6cb1712122"
+        },
+        {
+          "path": "assets/Icons/routed.svg",
+          "id": "dbebdf9b67cf72f399b4e62de8166254"
+        },
+        {
+          "path": "assets/Icons/search.svg",
+          "id": "eff6a51bd4d9db12919e95132fce8d82"
+        },
+        {
+          "path": "assets/Icons/settings.svg",
+          "id": "e9865e19f847e9367a6fe7c74a1294ec"
+        },
+        {
+          "path": "assets/Icons/warning.svg",
+          "id": "fa32dfa3c205318f56e9b9bb0dcf7feb"
+        }
+      ]
+    },
+    {
+      "name": "Patterns",
+      "tile": "l",
+      "order": [
+        "landing-cascade-brand.svg",
+        "landing-cascade-paper.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Patterns/landing-cascade-brand.svg",
+          "id": "4eb47ae7bf6ec2f02c2a62312da63dc3"
+        },
+        {
+          "path": "assets/Patterns/landing-cascade-paper.svg",
+          "id": "7701a0ced24c5c832fb007f94870168c"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Exports/apple-touch-icon-180.png": {
+        "store": "blob",
+        "id": "2f5199401328a49f88d230afdc4da580",
+        "bytes": 5270,
+        "type": "image/png"
+      },
+      "assets/Exports/favicon-16.png": {
+        "store": "blob",
+        "id": "c09f50ad3d804aeb9e51254b0b1308fb",
+        "bytes": 567,
+        "type": "image/png"
+      },
+      "assets/Exports/favicon-32.png": {
+        "store": "blob",
+        "id": "1d5785e8ad3a98a072ccd3ed68e724de",
+        "bytes": 979,
+        "type": "image/png"
+      },
+      "assets/Exports/favicon-48.png": {
+        "store": "blob",
+        "id": "f5e35ce75822a551a28e5192f84ad85a",
+        "bytes": 1409,
+        "type": "image/png"
+      },
+      "assets/Exports/icon-192.png": {
+        "store": "blob",
+        "id": "6202d379cefc3897ddbcd611612d1663",
+        "bytes": 5626,
+        "type": "image/png"
+      },
+      "assets/Exports/icon-512.png": {
+        "store": "blob",
+        "id": "7e3648c6918c376083cf2747d94e7207",
+        "bytes": 18918,
+        "type": "image/png"
+      },
+      "assets/Exports/lockup-email-336x48@2x.png": {
+        "store": "blob",
+        "id": "07c34e0943853872cb76a3082368eeb6",
+        "bytes": 16735,
+        "type": "image/png"
+      },
+      "assets/Exports/lockup-paper-email-336x48@2x.png": {
+        "store": "blob",
+        "id": "22dc9c9ef65cf8042418476ed4a32176",
+        "bytes": 16238,
+        "type": "image/png"
+      },
+      "assets/Icons/agent.svg": {
+        "store": "blob",
+        "id": "e14a00fe36dc799c884bba960843de6e",
+        "bytes": 317,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/approve.svg": {
+        "store": "blob",
+        "id": "2b04f72d4145e44fbc683be64ea05820",
+        "bytes": 267,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/attachment.svg": {
+        "store": "blob",
+        "id": "e34990b831caae724176ba4c2f2a30bd",
+        "bytes": 294,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/blocked.svg": {
+        "store": "blob",
+        "id": "088ab96910ae0844f3dd4bb3204afbf3",
+        "bytes": 247,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/check.svg": {
+        "store": "blob",
+        "id": "48d1b60bde19857f6d22177297499f73",
+        "bytes": 220,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/clock.svg": {
+        "store": "blob",
+        "id": "d787fcab6081cee41c8da67714ab422b",
+        "bytes": 240,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/copy.svg": {
+        "store": "blob",
+        "id": "b7c6470fbdfa751ca2432aefa642a698",
+        "bytes": 270,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/domain.svg": {
+        "store": "blob",
+        "id": "cda4077dea6f1d32f82ebee4c479353a",
+        "bytes": 329,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/filter.svg": {
+        "store": "blob",
+        "id": "828e852efc7c695b2a0d5b60b16934c2",
+        "bytes": 245,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/forward.svg": {
+        "store": "blob",
+        "id": "7730278af497fc2788e495330cad7ab0",
+        "bytes": 248,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/held.svg": {
+        "store": "blob",
+        "id": "35bb2172e2698f004bdf94028e5c0c7d",
+        "bytes": 255,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/inbox.svg": {
+        "store": "blob",
+        "id": "e7d7205bb6adce6fe11af19fcba2d7ee",
+        "bytes": 258,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/landing.svg": {
+        "store": "blob",
+        "id": "508e98ffad09d426380862610c6a1ed6",
+        "bytes": 295,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/needs-you.svg": {
+        "store": "blob",
+        "id": "b240f086be043efb9f3a948b4861e939",
+        "bytes": 307,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/policy.svg": {
+        "store": "blob",
+        "id": "810429c348d4d10dacfa65c1338cb61d",
+        "bytes": 275,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/reply.svg": {
+        "store": "blob",
+        "id": "a2fc3db926d783a72c27cd6cb1712122",
+        "bytes": 247,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/routed.svg": {
+        "store": "blob",
+        "id": "dbebdf9b67cf72f399b4e62de8166254",
+        "bytes": 247,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/search.svg": {
+        "store": "blob",
+        "id": "eff6a51bd4d9db12919e95132fce8d82",
+        "bytes": 245,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/settings.svg": {
+        "store": "blob",
+        "id": "e9865e19f847e9367a6fe7c74a1294ec",
+        "bytes": 322,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/warning.svg": {
+        "store": "blob",
+        "id": "fa32dfa3c205318f56e9b9bb0dcf7feb",
+        "bytes": 253,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-app-icon.svg": {
+        "store": "blob",
+        "id": "26cd83e761bd36b98cc73a24beadf4eb",
+        "bytes": 1924,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-favicon.svg": {
+        "store": "blob",
+        "id": "b92995908fd7e308d14186613a2eb5cd",
+        "bytes": 1895,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-lockup-black.svg": {
+        "store": "blob",
+        "id": "0dc2902567115652276d01ae305d94e6",
+        "bytes": 6421,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-lockup-paper.svg": {
+        "store": "blob",
+        "id": "72677a706d5f4e7d1d27ff6e2586a59c",
+        "bytes": 6421,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-lockup-white.svg": {
+        "store": "blob",
+        "id": "4eedb076d660758b598a3dd0087e299e",
+        "bytes": 6421,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-lockup.svg": {
+        "store": "blob",
+        "id": "e3fc1c75542450d8105a155e653fc6ce",
+        "bytes": 6421,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-mark-black.svg": {
+        "store": "blob",
+        "id": "07530f47aafa858388c9f980647a80c6",
+        "bytes": 1814,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-mark-paper.svg": {
+        "store": "blob",
+        "id": "7df635fe10b47441ec7531bb0ebbe7d4",
+        "bytes": 1814,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-mark-white.svg": {
+        "store": "blob",
+        "id": "a6ec71678eb0bf9633d3af8e34b729ad",
+        "bytes": 1814,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-mark.svg": {
+        "store": "blob",
+        "id": "c7fc39b732b0e31771556281cc959138",
+        "bytes": 1814,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-stacked-paper.svg": {
+        "store": "blob",
+        "id": "fa7f15b6e99eb054cde59e628811b7e2",
+        "bytes": 6856,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/helloagent-stacked.svg": {
+        "store": "blob",
+        "id": "4dea3399a5b4875fee946562c344c184",
+        "bytes": 6856,
+        "type": "image/svg+xml"
+      },
+      "assets/Patterns/landing-cascade-brand.svg": {
+        "store": "blob",
+        "id": "4eb47ae7bf6ec2f02c2a62312da63dc3",
+        "bytes": 2946,
+        "type": "image/svg+xml"
+      },
+      "assets/Patterns/landing-cascade-paper.svg": {
+        "store": "blob",
+        "id": "7701a0ced24c5c832fb007f94870168c",
+        "bytes": 3128,
+        "type": "image/svg+xml"
+      },
+      "assets/Social/linkedin-banner-1584x396.png": {
+        "store": "blob",
+        "id": "eb5f7f48d719624ee5ffec067759ddd5",
+        "bytes": 36417,
+        "type": "image/png"
+      },
+      "assets/Social/og-image-1200x630.png": {
+        "store": "blob",
+        "id": "73796eabd5fcf909d42a653bc65c2463",
+        "bytes": 69848,
+        "type": "image/png"
+      },
+      "assets/Social/social-avatar-400.png": {
+        "store": "blob",
+        "id": "963c3f7a108e0212a2373b5b838c64fd",
+        "bytes": 13786,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 247719
+  }
+}

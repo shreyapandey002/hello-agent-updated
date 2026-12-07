@@ -5,6 +5,7 @@ import AppRoutes from './AppRoutes';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './ThemeContext';
 import './index.css';
+import './styles/index-DqmAiAIt.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

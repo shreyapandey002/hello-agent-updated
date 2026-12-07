@@ -1,0 +1,159 @@
+/* Hello Agent v3 components. Reads tokens.css custom properties only. */
+body { margin: 0; background: var(--surface-100); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: var(--border-bold) solid var(--focus); outline-offset: 2px; }
+
+/* Button: pills. Primary = the signing pen. */
+.ha-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-5); border-radius: var(--radius-full); border: var(--border-bold) solid transparent; font: 600 15px/20px var(--font-sans); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .15s ease-out, transform .15s ease-out; }
+.ha-btn:active { transform: translateY(1px); }
+.ha-btn--primary { background: var(--action); color: var(--on-action); }
+.ha-btn--primary:hover { filter: brightness(1.08); }
+.ha-btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.ha-btn--secondary:hover { background: var(--surface-200); }
+.ha-btn--quiet { background: transparent; color: var(--ink); }
+.ha-btn--quiet:hover { background: var(--surface-200); }
+.ha-btn--tick { background: var(--tick); color: var(--on-tick); }
+.ha-btn--on-brand { background: transparent; color: var(--on-brand); border-color: var(--on-brand); }
+.ha-btn--lg { height: 52px; padding: 0 28px; font-size: 17px; }
+.ha-btn--sm { height: 32px; padding: 0 var(--space-4); font-size: 13px; }
+.ha-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.ha-btn__mono { font: 500 13px/1 var(--font-mono); }
+
+/* Tick highlight: marks finished work only */
+.ha-tick { background: var(--tick); color: var(--on-tick); padding: 0 .18em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Reply headline: the signature device */
+.ha-reply { display: grid; gap: var(--space-6); max-width: 1100px; }
+.ha-reply__subject { margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -2px; font-size: 96px; line-height: 92px; }
+.ha-reply__re { color: var(--action); margin-right: .22em; }
+.ha-reply__answer { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-4); max-width: 760px; align-items: start; }
+.ha-reply__text { margin: 0; font-size: 22px; line-height: 32px; font-weight: 500; }
+.ha-reply__stamp { margin-top: var(--space-2); font: 400 12px/16px var(--font-mono); color: var(--ink-muted); }
+.ha-on-brand { background: var(--brand); color: var(--on-brand); }
+.ha-on-brand .ha-reply__re { color: var(--tick); }
+.ha-on-brand .ha-reply__stamp { color: var(--on-brand); opacity: .82; }
+
+/* Status pill: dot + sentence-case outcome */
+.ha-status { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/18px var(--font-sans); white-space: nowrap; color: var(--ink); }
+.ha-status::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: currentColor; flex: none; }
+.ha-status--done::before { background: var(--done); }
+.ha-status--routed::before { background: var(--routed); }
+.ha-status--waiting::before { background: var(--waiting); }
+.ha-status--blocked::before { background: var(--blocked); }
+.ha-status--received::before { background: var(--ink-muted); }
+.ha-status--pill { padding: 3px 10px; border-radius: var(--radius-full); }
+.ha-status--pill.ha-status--done { background: var(--done-tint); color: var(--done); }
+.ha-status--pill.ha-status--routed { background: var(--routed-tint); color: var(--routed); }
+.ha-status--pill.ha-status--waiting { background: var(--waiting-tint); color: var(--waiting); }
+.ha-status--pill.ha-status--blocked { background: var(--blocked-tint); color: var(--blocked); }
+.ha-status--pill.ha-status--received { background: var(--surface-200); color: var(--ink-muted); }
+.ha-status__why { font-weight: 400; color: var(--ink-muted); }
+
+/* Agent glyph */
+.ha-agent { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-xs); color: var(--on-agent); font: 800 12px/1 var(--font-display); flex: none; }
+.ha-agent--lg { width: 40px; height: 40px; font-size: 18px; border-radius: 10px; }
+.ha-agent--unknown { background: var(--surface-200); color: var(--ink-muted); }
+.ha-agent--indigo { background: var(--agent-indigo); } .ha-agent--clay { background: var(--agent-clay); } .ha-agent--plum { background: var(--agent-plum); }
+.ha-agent--ochre { background: var(--agent-ochre); } .ha-agent--slate { background: var(--agent-slate); } .ha-agent--rose { background: var(--agent-rose); }
+
+/* Address pill */
+.ha-address { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: var(--radius-xs); background: var(--surface-200); color: var(--ink); font: 500 13px/20px var(--font-mono); white-space: nowrap; }
+.ha-address__domain { color: var(--ink-muted); }
+.ha-address__verified { color: var(--done); font-family: var(--font-sans); font-weight: 700; }
+.ha-address--plain { background: transparent; padding: 0; }
+
+/* Routing note */
+.ha-route { display: grid; gap: 6px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--routed-tint); }
+.ha-route__trail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: 14px; }
+.ha-route__arrow { color: var(--routed); font-weight: 700; }
+.ha-route__why { font-size: 14px; line-height: 20px; color: var(--ink); }
+.ha-route__meta { font: 400 12px/16px var(--font-mono); color: var(--ink-muted); }
+
+/* Policy decision (approval / block / allow) */
+.ha-policy { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--surface-raised); border: var(--border-hair) solid var(--line); }
+.ha-policy--approve { background: var(--waiting-tint); border-color: transparent; }
+.ha-policy--block { background: var(--blocked-tint); border-color: transparent; }
+.ha-policy__title { margin: 0; font: 600 19px/24px var(--font-display); }
+.ha-policy__body { margin: 0; font-size: 14px; line-height: 20px; }
+.ha-policy__actions { display: flex; gap: var(--space-2); padding-top: var(--space-2); }
+.ha-policy__evidence { font: 400 12px/16px var(--font-mono); color: var(--ink-muted); }
+
+/* Conversation row: two lines, outcome first */
+.ha-row { display: grid; grid-template-columns: 24px 1fr auto; gap: 4px var(--space-3); padding: var(--space-3) var(--space-5); border-bottom: var(--border-hair) solid var(--line); color: var(--ink); }
+.ha-row:hover { background: var(--surface-200); }
+.ha-row--selected { background: var(--routed-tint); }
+.ha-row__subject { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ha-row__time { font: 400 12px/20px var(--font-mono); color: var(--ink-muted); }
+.ha-row__outcome { grid-column: 2 / 4; display: flex; gap: var(--space-2); align-items: center; font-size: 13px; color: var(--ink-muted); overflow: hidden; white-space: nowrap; }
+.ha-row--unread .ha-row__subject::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--action); margin-left: 8px; vertical-align: middle; }
+
+/* Agent signature */
+.ha-sig { display: grid; grid-template-columns: 40px 1fr; gap: 2px var(--space-3); padding-top: var(--space-4); border-top: var(--border-hair) solid var(--line); font-size: 13px; line-height: 18px; }
+.ha-sig .ha-agent { grid-row: span 3; }
+.ha-sig__name { font-weight: 700; }
+.ha-sig__addr { font: 500 12px/16px var(--font-mono); color: var(--ink-muted); }
+.ha-sig__trail { color: var(--ink-muted); font-size: 12px; }
+.ha-sig__trail a { color: var(--action); }
+
+/* Marketing card: 2px ink outline */
+.ha-card { background: var(--surface-raised); color: var(--ink); border-radius: var(--radius-md); padding: var(--space-5); box-shadow: 0 0 0 var(--border-bold) var(--ink); }
+
+/* Logo helpers */
+.ha-logo { display: block; }
+
+/* Disabled: explicit colours, not opacity */
+.ha-btn[disabled], .ha-btn--disabled { opacity: 1; background: var(--surface-200); color: var(--ink-muted); border-color: transparent; }
+
+/* Input */
+.ha-field { display: grid; gap: 6px; }
+.ha-field__label { font: 600 12px/16px var(--font-sans); letter-spacing: .2px; color: var(--ink); }
+.ha-field__hint { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.ha-field__error { font-size: 12px; line-height: 16px; color: var(--blocked); font-weight: 600; }
+.ha-input { display: flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-sm); border: var(--border-hair) solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font: 400 15px/20px var(--font-sans); }
+.ha-input input { all: unset; flex: 1; min-width: 0; font: inherit; color: inherit; }
+.ha-input input::placeholder { color: var(--ink-muted); }
+.ha-input:focus-within { outline: var(--border-bold) solid var(--focus); outline-offset: 1px; }
+.ha-input--error { border-color: var(--blocked); }
+.ha-input--mono { font: 500 13px/20px var(--font-mono); }
+.ha-input svg { width: 18px; height: 18px; color: var(--ink-muted); flex: none; }
+.ha-kbd { font: 500 11px/1 var(--font-mono); border: var(--border-hair) solid var(--line-strong); border-radius: 5px; padding: 3px 5px; color: var(--ink-muted); }
+
+/* Tabs / filter */
+.ha-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-full); background: var(--surface-200); }
+.ha-tab { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: var(--radius-full); font: 600 13px/1 var(--font-sans); color: var(--ink-muted); border: 0; background: transparent; cursor: pointer; }
+.ha-tab[aria-selected="true"] { background: var(--surface-raised); color: var(--ink); box-shadow: 0 0 0 var(--border-hair) var(--line); }
+.ha-tab__count { font: 500 11px/1 var(--font-mono); }
+
+/* Toggle */
+.ha-toggle { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 14px; cursor: pointer; }
+.ha-toggle__track { width: 36px; height: 20px; border-radius: var(--radius-full); background: var(--line-strong); position: relative; flex: none; transition: background-color .15s ease-out; }
+.ha-toggle__track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface-raised); transition: transform .15s ease-out; }
+.ha-toggle[aria-checked="true"] .ha-toggle__track { background: var(--action); }
+.ha-toggle[aria-checked="true"] .ha-toggle__track::after { transform: translateX(16px); }
+
+/* Table (DNS records, policy rules, audit) */
+.ha-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface-raised); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 0 0 var(--border-hair) var(--line); }
+.ha-table th { text-align: left; font: 600 12px/16px var(--font-sans); color: var(--ink-muted); padding: 10px var(--space-4); background: var(--surface-200); }
+.ha-table td { padding: 12px var(--space-4); border-top: var(--border-hair) solid var(--line); vertical-align: middle; }
+.ha-table .ha-mono { font: 500 12px/18px var(--font-mono); word-break: break-all; }
+.ha-copy { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--ink-muted); cursor: pointer; }
+.ha-copy:hover { background: var(--surface-200); color: var(--ink); }
+.ha-copy svg { width: 16px; height: 16px; }
+
+/* Decision chip for policies */
+.ha-decision { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-full); font: 600 12px/1 var(--font-sans); }
+.ha-decision--allow { background: var(--done-tint); color: var(--done); }
+.ha-decision--warn { background: var(--waiting-tint); color: var(--waiting); }
+.ha-decision--approve { background: var(--waiting-tint); color: var(--waiting); box-shadow: inset 0 0 0 1.5px var(--waiting); }
+.ha-decision--block { background: var(--blocked-tint); color: var(--blocked); }
+
+/* Empty state */
+.ha-empty { display: grid; justify-items: center; text-align: center; gap: var(--space-3); padding: var(--space-7) var(--space-5); }
+.ha-empty__mark { width: 48px; height: 48px; color: var(--done); }
+.ha-empty__title { margin: 0; font: 800 26px/30px var(--font-display); letter-spacing: -.3px; }
+.ha-empty__body { margin: 0; color: var(--ink-muted); max-width: 360px; }
+
+/* Icons inline */
+.ha-icon { width: 20px; height: 20px; flex: none; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

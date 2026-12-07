@@ -1,6 +1,8 @@
+import { Field, Logo } from '../website/approvedSite';
+import { MailboxLogo } from '../components/mailbox/MailboxLogo';
 import { Moon, SunMedium } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { useAuth } from '../context/AuthContext';
 
@@ -24,7 +26,7 @@ export default function LoginPage() {
   }, [loading, user, navigate]);
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-200">Loading…</div>;
+    return <div className="mb-ui min-h-screen flex items-center justify-center bg-[var(--surface-200)] text-[color:var(--ink)]">Loading…</div>;
   }
 
   if (user) {
@@ -48,64 +50,34 @@ export default function LoginPage() {
   };
 
   return (
-    <div className={`relative min-h-screen flex items-center justify-center px-4 py-12 transition-colors duration-300 ${isDark ? 'bg-slate-950 text-white' : 'bg-[#f5f7fb] text-slate-800'}`}>
-      <button
-        type="button"
-        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        onClick={toggleTheme}
-        className={`absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border ${isDark ? 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}
-      >
-        {isDark ? <SunMedium className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-      </button>
-      <div className={`w-full max-w-md rounded-2xl border p-7 shadow-xl ${isDark ? 'border-slate-800 bg-slate-900/80' : 'border-slate-200 bg-white shadow-slate-200/60'}`}>
-        <div className="mb-6 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md">
-            <span className="font-display text-2xl font-bold">H</span>
-          </div>
-          <h1 className="mt-4 font-display text-2xl font-bold">Hello Agent Admin Login</h1>
+    <div className="auth">
+      <aside className="auth__side ha-on-brand">
+        <Link to="/" aria-label="Hello Agent home"><Logo height={28} tone="on-brand" /></Link>
+        <div>
+          <p className="display-m"><span className="re">Re:</span> what needs me today?</p>
+          <p className="lead">Your mailbox opens on the few things that are waiting on a person. Everything else is already handled.</p>
         </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className={`w-full rounded-xl border px-3 py-3 text-sm outline-none transition ${isDark ? 'border-slate-700 bg-slate-950 text-slate-100 focus:border-blue-500' : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-500'}`}
-              placeholder="you@company.com"
-              required
-            />
+        <span className="mono small">helloagent.email</span>
+      </aside>
+      <main className="auth__main" id="main">
+        <button type="button" className="icon-btn login-theme-toggle" onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}>
+          {isDark ? <SunMedium size={20} /> : <Moon size={20} />}
+        </button>
+        <form className="auth__form" onSubmit={handleSubmit}>
+          <Link to="/" className="auth__mobile-logo" aria-label="Hello Agent home"><Logo height={24} /></Link>
+          <h1 className="display-s">Log in to your mailbox</h1>
+          <p className="muted">For workspace admins. Your team and customers just use email.</p>
+          <Field label="Work email"><input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@company.com" /></Field>
+          <Field label="Password"><input type="password" required value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" /></Field>
+          {error && <p className="ha-field__error" role="alert">{error}</p>}
+          <button type="submit" className="ha-btn ha-btn--primary ha-btn--lg" disabled={submitting}>{submitting ? 'Logging in?' : 'Log in'}</button>
+          <div className="auth__links">
+            <a href="mailto:hello@helloagent.email?subject=Password%20reset" className="link">Forgot your password?</a>
+            <Link to="/contact" className="link">Need an account?</Link>
           </div>
-
-          <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className={`w-full rounded-xl border px-3 py-3 text-sm outline-none transition ${isDark ? 'border-slate-700 bg-slate-950 text-slate-100 focus:border-blue-500' : 'border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-500'}`}
-              placeholder="••••••••"
-              required
-            />
-          </div>
-
-          {error ? (
-            <div className="rounded-xl border border-red-500/50 bg-red-500/10 px-3 py-2 text-sm text-red-400">
-              {error}
-            </div>
-          ) : null}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
-          >
-            {submitting ? 'Signing in…' : 'Sign in'}
-          </button>
         </form>
-
-      </div>
+      </main>
     </div>
   );
 }

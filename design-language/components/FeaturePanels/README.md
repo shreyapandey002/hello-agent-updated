@@ -1,0 +1,1 @@
+Reference section: one panel per MVP feature, each on the colour that means it. Routing on `routed-tint`, custom domains on `surface-raised` with a verified tick, governance on `brand` with an approval card.
