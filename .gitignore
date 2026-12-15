@@ -11,3 +11,5 @@ coverage/
 .netlify
 cookies.txt
 design-ref/
+
+website-build/

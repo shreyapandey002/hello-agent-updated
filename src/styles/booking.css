@@ -1,0 +1,4 @@
+﻿.modal__panel .ha-input.approved-picker { width: 100%; justify-content: space-between; text-align: left; }
+.modal__panel .approved-picker-popover { box-shadow: var(--shadow-overlay); }
+.login-theme-toggle { position: absolute; top: var(--space-4); right: var(--space-4); }
+.auth__main { position: relative; }

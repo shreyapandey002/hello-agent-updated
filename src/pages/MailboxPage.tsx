@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { Check, ChevronDown, Copy, Moon, Search, SunMedium, X } from 'lucide-react';
+import { ChevronDown, Moon, SunMedium, X } from 'lucide-react';
+import { Search, Copy, Check } from '../components/mailbox/MailboxIcons';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Sidebar } from '../components/mailbox/Sidebar';
 import { ThreadList } from '../components/mailbox/ThreadList';
 import { ThreadView } from '../components/mailbox/ThreadView';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../ThemeContext';
+import { mailboxLayout } from '../designTokens';
 import { getEmailMessage, getMailboxes, getThread, getThreads, type EmailListItem, type Mailbox, type MessageItem, type ThreadDetails, type ThreadFilter, type ThreadItem } from '../services/mailboxApi';
 
-const DEFAULT_SIDEBAR_WIDTH = 280;
-const DEFAULT_LIST_WIDTH = 440;
+const DEFAULT_SIDEBAR_WIDTH = mailboxLayout['sidebar-width'];
+const DEFAULT_LIST_WIDTH = mailboxLayout['list-width'];
 const SIDEBAR_MIN_WIDTH = 200;
 const LIST_MIN_WIDTH = 320;
 const THREAD_MIN_WIDTH = 360;
@@ -80,7 +82,7 @@ export default function MailboxPage() {
   const [copiedInbox, setCopiedInbox] = useState(false);
   const [copyToast, setCopyToast] = useState('');
   const [inboxMenuOpen, setInboxMenuOpen] = useState(false);
-  const [isMobileLayout, setIsMobileLayout] = useState<boolean>(() => typeof window !== 'undefined' ? window.innerWidth < 768 : false);
+  const [isMobileLayout, setIsMobileLayout] = useState<boolean>(() => typeof window !== 'undefined' ? window.innerWidth < mailboxLayout['breakpoint-md'] : false);
   const [draggingDivider, setDraggingDivider] = useState<string | null>(null);
   const dragRef = useRef<{ divider: 'sidebar' | 'list'; startX: number; startWidth: number; pointerId: number } | null>(null);
   const dragCleanupRef = useRef<(() => void) | null>(null);
@@ -94,7 +96,7 @@ export default function MailboxPage() {
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobileLayout(window.innerWidth < 768);
+      setIsMobileLayout(window.innerWidth < mailboxLayout['breakpoint-md']);
       setSidebarWidth((current) => clampSidebarWidth(current, window.innerWidth));
       setListWidth((current) => clampListWidth(current, window.innerWidth, sidebarWidth));
     };
@@ -525,35 +527,31 @@ export default function MailboxPage() {
     beginDrag('list', event.clientX, listWidth, event.pointerId);
   };
 
-  const dividerClasses = isDark
-    ? 'bg-transparent hover:bg-slate-500/20'
-    : 'bg-transparent hover:bg-slate-300/70';
+  const dividerClasses = 'bg-transparent hover:bg-[var(--surface-200)]';
 
-  const dividerLineClass = isDark
-    ? 'bg-slate-700 group-hover:bg-sky-400 group-[.dragging]:bg-sky-400'
-    : 'bg-slate-300 group-hover:bg-sky-500 group-[.dragging]:bg-sky-500';
+  const dividerLineClass = 'bg-[var(--surface-200)] group-hover:bg-[var(--focus)] group-[.dragging]:bg-[var(--focus)]';
 
   return (
-    <div className={isDark ? 'flex h-[100dvh] overflow-hidden bg-[#111827] text-slate-100' : 'flex h-[100dvh] overflow-hidden bg-[#f5f5f4] text-slate-900'}>
+    <div className="mb-ui mb-frame flex h-[100dvh] overflow-hidden bg-[var(--surface-100)] text-[color:var(--ink)]">
       {draggingDivider ? (
         <div className="fixed inset-0 z-50" style={{ cursor: 'col-resize' }} />
       ) : null}
       {mailboxError ? (
-        <div className={isDark ? 'flex min-h-screen items-center justify-center bg-[#111827] p-6' : 'flex min-h-screen items-center justify-center bg-[#f5f5f4] p-6'}>
-          <div className={isDark ? 'max-w-md rounded-2xl border border-red-500/40 bg-red-500/10 p-6 text-center text-red-200' : 'max-w-md rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-red-700'}>
-            <div className="text-lg font-semibold">Mailbox unavailable</div>
-            <div className={isDark ? 'mt-2 text-sm text-red-300' : 'mt-2 text-sm text-red-600'}>{mailboxError}</div>
-            <button type="button" onClick={() => setListRetryKey((value) => value + 1)} className={isDark ? 'mt-4 rounded-lg bg-red-500 px-3 py-2 text-sm font-medium text-white hover:bg-red-400' : 'mt-4 rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-500'}>
+        <div className="flex min-h-screen items-center justify-center bg-[var(--surface-100)] p-(--space-5)">
+          <div className="max-w-md rounded-(--radius-md) border border-[var(--blocked)] bg-[var(--blocked-tint)] p-(--space-5) text-center text-[color:var(--blocked)]">
+            <div className="mb-heading font-semibold">Mailbox unavailable</div>
+            <div className="mt-(--space-2) mb-small text-[color:var(--blocked)]">{mailboxError}</div>
+            <button type="button" onClick={() => setListRetryKey((value) => value + 1)} className="mt-(--space-4) rounded-(--radius-sm) mb-primary px-(--space-3) py-(--space-2)">
               Retry
             </button>
           </div>
         </div>
       ) : (
-        <div className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden border-t border-slate-200/80">
-          <header className={`relative flex h-14 shrink-0 items-center gap-3 border-b px-4 ${isDark ? 'border-slate-800 bg-[#111827]' : 'border-slate-200 bg-white'}`}>
-            <div className="flex min-w-0 shrink-0 items-center gap-2 text-sm">
-              <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>Mailbox</span>
-              <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>›</span>
+        <div className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden border-t border-[var(--line)]">
+          <header className="mb-topbar relative flex h-14 shrink-0 items-center gap-(--space-3) border-b px-(--space-4) border-[var(--line)] bg-[var(--surface-raised)]">
+            <div className="mb-inbox-picker flex min-w-0 items-center gap-(--space-2) mb-small">
+              <span className="text-[color:var(--ink-muted)]">Mailbox</span>
+              <span className="text-[color:var(--ink-muted)]">›</span>
               <div ref={inboxSwitcherRef} className="relative min-w-0">
                 <button
                   type="button"
@@ -561,23 +559,23 @@ export default function MailboxPage() {
                   aria-haspopup="listbox"
                   aria-expanded={inboxMenuOpen}
                   onClick={() => setInboxMenuOpen((open) => !open)}
-                  className={`flex max-w-48 items-center gap-1 truncate rounded-md px-1.5 py-1 font-semibold ${isDark ? 'text-slate-100 hover:bg-slate-800' : 'text-slate-900 hover:bg-slate-100'}`}
+                  className="flex max-w-48 items-center gap-(--space-1) truncate rounded-(--radius-sm) px-(--space-1) py-(--space-1) font-semibold text-[color:var(--ink)] hover:bg-[var(--surface-200)]"
                 >
                   <span className="truncate">{selectedMailboxName}</span>
-                  <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${inboxMenuOpen ? 'rotate-180' : ''} ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
+                  <ChevronDown className={`h-3.5 w-3.5 shrink-0 mb-transition ${inboxMenuOpen ? 'rotate-180' : ''} text-[color:var(--ink-muted)]`} />
                 </button>
                 {inboxMenuOpen ? (
-                  <div role="listbox" aria-label="Choose inbox" className={`thin-scrollbar absolute left-0 top-full z-50 mt-2 max-h-80 w-[min(18rem,calc(100vw-2rem))] overflow-y-auto rounded-md border p-1 shadow-xl ${isDark ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-slate-200 bg-white text-slate-900'}`}>
-                    <button type="button" role="option" aria-selected={mailboxQuery === 'all'} onClick={() => handleSelectMailbox('all')} className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left ${mailboxQuery === 'all' ? (isDark ? 'bg-slate-800' : 'bg-slate-100') : (isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-50')}`}>
-                      <span className="min-w-0"><span className="block truncate text-sm font-medium">All inboxes</span><span className={`block truncate text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Every connected inbox</span></span>
-                      {mailboxQuery === 'all' ? <Check className="h-4 w-4 shrink-0 text-blue-500" /> : null}
+                  <div role="listbox" aria-label="Choose inbox" className="mb-inbox-menu thin-scrollbar absolute left-0 top-full z-50 mt-(--space-2) max-h-80 w-[min(18rem,calc(100vw-2rem))] overflow-y-auto rounded-(--radius-sm) border p-(--space-1) border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink)]">
+                    <button type="button" role="option" aria-selected={mailboxQuery === 'all'} onClick={() => handleSelectMailbox('all')} className={`flex w-full items-center justify-between gap-(--space-3) rounded-(--radius-xs) px-(--space-3) py-(--space-2) text-left ${mailboxQuery === 'all' ? 'bg-[var(--surface-200)]' : 'hover:bg-[var(--surface-200)]'}`}>
+                      <span className="min-w-0"><span className="block truncate mb-small font-medium">All inboxes</span><span className="block truncate mb-label text-[color:var(--ink-muted)]">Every connected inbox</span></span>
+                      {mailboxQuery === 'all' ? <Check className="h-4 w-4 shrink-0 text-[color:var(--routed)]" /> : null}
                     </button>
                     {mailboxes.map((mailbox) => {
                       const selected = mailboxQuery === mailbox.address;
                       return (
-                        <button key={mailbox.id} type="button" role="option" aria-selected={selected} onClick={() => handleSelectMailbox(mailbox.address)} className={`flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left ${selected ? (isDark ? 'bg-slate-800' : 'bg-slate-100') : (isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-50')}`}>
-                          <span className="min-w-0"><span className="block truncate text-sm font-medium">{mailbox.display_name || mailbox.address}</span><span className={`block truncate text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{mailbox.address}</span></span>
-                          {selected ? <Check className="h-4 w-4 shrink-0 text-blue-500" /> : null}
+                        <button key={mailbox.id} type="button" role="option" aria-selected={selected} onClick={() => handleSelectMailbox(mailbox.address)} className={`flex w-full items-center justify-between gap-(--space-3) rounded-(--radius-xs) px-(--space-3) py-(--space-2) text-left ${selected ? 'bg-[var(--surface-200)]' : 'hover:bg-[var(--surface-200)]'}`}>
+                          <span className="min-w-0"><span className="block truncate mb-small font-medium">{mailbox.display_name || mailbox.address}</span><span className="block truncate mb-label text-[color:var(--ink-muted)]">{mailbox.address}</span></span>
+                          {selected ? <Check className="h-4 w-4 shrink-0 text-[color:var(--routed)]" /> : null}
                         </button>
                       );
                     })}
@@ -591,34 +589,34 @@ export default function MailboxPage() {
                   onClick={() => void copyInboxAddress()}
                   title={mailboxQuery === 'all' ? 'Select an inbox to copy its address' : 'Copy inbox address'}
                   aria-label={mailboxQuery === 'all' ? 'Select an inbox to copy its address' : 'Copy inbox address'}
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-md disabled:cursor-not-allowed disabled:opacity-40 ${isDark ? 'text-slate-400 hover:bg-slate-800 hover:text-slate-100' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'}`}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-(--radius-sm) disabled:cursor-not-allowed text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)] hover:text-[color:var(--ink)]"
                 >
-                  {copiedInbox ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedInbox ? <Check className="h-3.5 w-3.5 text-[color:var(--done)]" /> : <Copy className="h-3.5 w-3.5" />}
                 </button>
               </span>
             </div>
-            <div className={`relative mx-auto flex h-9 min-w-32 max-w-2xl flex-1 items-center rounded-md border ${isDark ? 'border-slate-700 bg-slate-900' : 'border-slate-200 bg-slate-50'}`}>
-              <Search className={`ml-3 h-4 w-4 shrink-0 ${isDark ? 'text-slate-500' : 'text-slate-400'}`} />
+            <div className="mb-search relative mx-auto flex h-9 min-w-0 max-w-2xl flex-1 items-center rounded-(--radius-sm) border border-[var(--line)] bg-[var(--surface-200)]">
+              <Search className="ml-(--space-3) h-4 w-4 shrink-0 text-[color:var(--ink-muted)]" />
               <input
                 ref={searchInputRef}
                 value={searchTerm}
                 onChange={(event) => updateQuery('q', event.target.value)}
                 placeholder="Search mail"
                 aria-label="Search mail"
-                className={`min-w-0 flex-1 bg-transparent px-2 text-sm outline-none placeholder:text-slate-400 ${isDark ? 'text-slate-100' : 'text-slate-800'}`}
+                className="min-w-0 flex-1 bg-transparent px-(--space-2) mb-small outline-none  text-[color:var(--ink)]"
               />
-              {searchTerm ? <button type="button" onClick={() => updateQuery('q', '')} aria-label="Clear search" className={`mr-2 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}><X className="h-4 w-4" /></button> : <kbd className={`mr-2 rounded border px-1.5 py-0.5 text-[10px] ${isDark ? 'border-slate-700 text-slate-500' : 'border-slate-200 text-slate-500'}`}>/</kbd>}
+              {searchTerm ? <button type="button" onClick={() => updateQuery('q', '')} aria-label="Clear search" className="mr-(--space-2) text-[color:var(--ink-muted)]"><X className="h-4 w-4" /></button> : <kbd className="mr-(--space-2) rounded-(--radius-xs) border px-(--space-1) py-(--space-1) mb-label border-[var(--line)] text-[color:var(--ink-muted)]">/</kbd>}
             </div>
             <button
               type="button"
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={toggleTheme}
-              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${isDark ? 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}`}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-(--radius-sm) border border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink-muted)] hover:bg-[var(--surface-200)]"
             >
               {isDark ? <SunMedium className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            {copyToast ? <div role="status" aria-live="polite" className={`absolute left-4 top-full z-50 mt-2 rounded-md border px-3 py-2 text-xs shadow-lg ${isDark ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-slate-200 bg-white text-slate-800'}`}>{copyToast}</div> : null}
+            {copyToast ? <div role="status" aria-live="polite" className="mb-overlay absolute left-4 top-full z-50 mt-(--space-2) rounded-(--radius-sm) border px-(--space-3) py-(--space-2) mb-label border-[var(--line)] bg-[var(--surface-raised)] text-[color:var(--ink)]">{copyToast}</div> : null}
           </header>
           <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
           <div
@@ -639,27 +637,26 @@ export default function MailboxPage() {
               selectedFilter={filter}
               allInboxCounts={allInboxCounts}
               onLogout={handleLogout}
-              isDark={isDark}
               isCollapsed={sidebarCollapsed}
               onToggleCollapse={() => setSidebarCollapsed((value) => !value)}
             />
             {!isMobileLayout && !sidebarCollapsed ? (
               <div
-                className={`group absolute right-0 top-0 flex h-full w-8 cursor-col-resize items-center justify-center transition-all ${draggingDivider === 'sidebar' ? 'dragging' : ''} ${dividerClasses}`}
+                className={`group absolute right-0 top-0 flex h-full w-(--space-2) cursor-col-resize items-center justify-end mb-transition ${draggingDivider === 'sidebar' ? 'dragging' : ''} ${dividerClasses}`}
                 onPointerDown={handleSidebarResizePointerDown}
                 onDoubleClick={() => setSidebarWidth(DEFAULT_SIDEBAR_WIDTH)}
                 title="Resize sidebar"
                 style={{ touchAction: 'none' }}
                 onLostPointerCapture={() => stopDrag()}
               >
-                <div className={`h-full w-px transition-all ${dividerLineClass} ${draggingDivider === 'sidebar' ? 'w-[2px]' : ''}`} />
+                <div className={`h-full w-px mb-transition ${dividerLineClass} ${draggingDivider === 'sidebar' ? 'w-[2px]' : ''}`} />
               </div>
             ) : null}
           </div>
 
           <div
             className={`relative flex h-full min-h-0 min-w-0 overflow-x-hidden ${mobileListLayout ? 'flex-1' : 'shrink-0'} ${selectedThreadId && isMobileLayout ? 'hidden' : ''}`}
-              style={mobileListLayout ? undefined : { width: selectedThreadId ? Math.min(listWidth, 360) : listWidth, minWidth: 0 }}
+              style={mobileListLayout ? undefined : { width: listWidth, maxWidth: selectedThreadId ? `calc(100% - ${sidebarPaneWidth}px - var(--sidebar-width))` : undefined }}
           >
             <ThreadList
               threads={threads}
@@ -677,18 +674,17 @@ export default function MailboxPage() {
               onSelectThread={handleSelectThread}
               onRetry={() => setListRetryKey((value) => value + 1)}
               loading={listLoading}
-              isDark={isDark}
             />
             {!isMobileLayout ? (
               <div
-                className={`group absolute right-0 top-0 flex h-full w-8 cursor-col-resize items-center justify-end transition-all ${draggingDivider === 'list' ? 'dragging' : ''} ${dividerClasses}`}
+                className={`group absolute right-0 top-0 flex h-full w-(--space-2) cursor-col-resize items-center justify-end mb-transition ${draggingDivider === 'list' ? 'dragging' : ''} ${dividerClasses}`}
                 onPointerDown={handleListResizePointerDown}
                 onDoubleClick={() => setListWidth(DEFAULT_LIST_WIDTH)}
                 title="Resize conversation list"
                 style={{ touchAction: 'none' }}
                 onLostPointerCapture={() => stopDrag()}
               >
-                <div className={`h-full w-px transition-all ${dividerLineClass} ${draggingDivider === 'list' ? 'w-[2px]' : ''}`} />
+                <div className={`h-full w-px mb-transition ${dividerLineClass} ${draggingDivider === 'list' ? 'w-[2px]' : ''}`} />
               </div>
             ) : null}
           </div>

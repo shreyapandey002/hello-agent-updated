@@ -1,0 +1,239 @@
+/* Hello Agent — generated from tokens.json */
+:root, [data-theme="paper"] {
+  --surface-100: #f7f8f6; /* Page ground. Cool paper in light; deep teal ink in dark. */
+  --surface-200: #eef1ee; /* Sunken ground: mailbox sidebar, wells, footer bands. */
+  --surface-raised: #ffffff; /* Raised surfaces: reading pane, cards, messages, dialogs. */
+  --line: #dce2de; /* Hairline dividers between rows and panels. Decorative only. */
+  --line-strong: #7e8a84; /* Control borders (inputs, checkboxes). 3:1 on every surface. */
+  --ink: #0f1513; /* Primary text and icons on every surface token; the 2px outline on marketing cards. */
+  --ink-muted: #56615c; /* Secondary text: timestamps, previews, helper text. 4.5:1 on surface-100, surface-200, surface-raised. */
+  --brand: #0e4a43; /* Ink viridian: the signing-ink green. Logo, full-bleed marketing fields, the mailbox's Needs-you header band. Same in both themes. */
+  --brand-deep: #0b3f45; /* Deep teal ink: footers, dark marketing sections, the cover. In dark it becomes the deepest ground. */
+  --on-brand: #ffffff; /* Text and icons on brand and brand-deep. */
+  --action: #0f5b45; /* Signing green: primary buttons, links, the Approve action, selected nav. Only people with authority hold the pen. */
+  --on-action: #ffffff; /* Text on an action fill. */
+  --tick: #bdf0d4; /* The tick: marks finished work only. The highlight behind "Done.", the Re: on brand fields, the logo's arrow on dark. Never decoration. */
+  --on-tick: #0f1513; /* Text on a tick fill. */
+  --done: #0f5b45; /* Status text and dot for Done, Replied, Allowed. The brand green IS the done colour. */
+  --done-tint: #ddf5e8; /* Ground behind Done status and selected-done rows. */
+  --routed: #3b4e9a; /* Status text and dot for Routed and the routing trail. */
+  --routed-tint: #e5e9f6; /* Ground of routing notes and the selected conversation row. */
+  --waiting: #8a5a00; /* Status text and dot for Needs approval, Held, Not sure who. Waiting on a person. */
+  --waiting-tint: #fbefd6; /* Ground of approval cards in the product. */
+  --blocked: #b3263a; /* Status text and dot for Blocked, Failed, Unhandled. Always with a word. */
+  --blocked-tint: #f9e0e3; /* Ground of block cards. */
+  --logo: #0e4a43; /* Fill of the inline logo mark and wordmark on surface tokens. */
+  --logo-arrow: #0e4a43; /* The landing arrow of the inline mark: brand on paper, tick on dark grounds. */
+  --focus: #3b4e9a; /* 2px focus ring, 2px offset, on every interactive element. */
+  --agent-indigo: #3b4e9a; /* Agent identity colour (e.g. Sales). White initial on it reads 4.5:1 or better in both themes. */
+  --agent-clay: #a4532f; /* Agent identity colour (e.g. Finance). White initial on it reads 4.5:1 or better in both themes. */
+  --agent-plum: #6e4a8e; /* Agent identity colour (e.g. Treaty review). White initial on it reads 4.5:1 or better in both themes. */
+  --agent-ochre: #8c6a12; /* Agent identity colour (e.g. Ops). White initial on it reads 4.5:1 or better in both themes. */
+  --agent-slate: #4a6170; /* Agent identity colour (e.g. Support). White initial on it reads 4.5:1 or better in both themes. */
+  --agent-rose: #a33f62; /* Agent identity colour (e.g. HR). White initial on it reads 4.5:1 or better in both themes. */
+  --on-agent: #ffffff; /* Initial letter on an agent glyph. */
+  --shadow-overlay: 0 16px 40px rgba(15,21,19,0.16); /* Menus, dialogs, the composer. Nothing else casts a shadow. */
+}
+[data-theme="ink"] {
+  --surface-100: #0a2b2e;
+  --surface-200: #072224;
+  --surface-raised: #10363a;
+  --line: #1f4a4d;
+  --line-strong: #5e8580;
+  --ink: #eef3ef;
+  --ink-muted: #a7b8b1;
+  --brand: #0e4a43;
+  --brand-deep: #061f21;
+  --on-brand: #ffffff;
+  --action: #7fd6ae;
+  --on-action: #0f1513;
+  --tick: #bdf0d4;
+  --on-tick: #0f1513;
+  --done: #8fe0b8;
+  --done-tint: #123d33;
+  --routed: #a9b6ee;
+  --routed-tint: #1e2a4d;
+  --waiting: #f2c46b;
+  --waiting-tint: #3a2c10;
+  --blocked: #ff9aa8;
+  --blocked-tint: #42161e;
+  --logo: #eef3ef;
+  --logo-arrow: #bdf0d4;
+  --focus: #a9b6ee;
+  --agent-indigo: #3b4e9a;
+  --agent-clay: #a4532f;
+  --agent-plum: #6e4a8e;
+  --agent-ochre: #8c6a12;
+  --agent-slate: #4a6170;
+  --agent-rose: #a33f62;
+  --on-agent: #ffffff;
+  --shadow-overlay: 0 16px 40px rgba(0,0,0,0.55);
+}
+:root {
+  --space-1: 4px; /* Dot-to-label gap. */
+  --space-2: 8px; /* Gap inside controls and between pills. */
+  --space-3: 12px; /* Row padding (vertical). */
+  --space-4: 16px; /* Card padding in product; row padding (horizontal). */
+  --space-5: 24px; /* Gap between cards; reading pane padding; marketing card padding. */
+  --space-6: 32px; /* Between product sections. */
+  --space-7: 48px; /* Marketing panel padding. */
+  --space-8: 64px; /* Between marketing sections. */
+  --space-9: 96px; /* Hero top and bottom space. */
+  --radius-xs: 6px; /* Agent glyphs, address pills, keyboard hints. */
+  --radius-sm: 10px; /* Inputs, menu items, nav items. */
+  --radius-md: 16px; /* Cards, messages, approval cards. */
+  --radius-lg: 24px; /* Marketing panels and the app icon's proportion (224/1024). */
+  --radius-full: 999px; /* Buttons, status pills, avatars. */
+  --border-hair: 1px; /* Dividers and product card edges. */
+  --border-bold: 2px; /* Marketing card outlines in ink, secondary button outlines, focus rings. */
+  --container-max: 1200px; /* Marketing content width. */
+  --container-product: 1440px; /* Max width of the mailbox app frame. */
+  --gutter: 24px; /* Grid gutter on marketing; 16px below 768px. */
+  --breakpoint-md: 768px; /* Tablet: mailbox collapses to two columns. */
+  --breakpoint-lg: 1200px; /* Desktop: three-column mailbox. */
+  --sidebar-width: 240px; /* Mailbox sidebar. */
+  --list-width: 420px; /* Mailbox conversation list. */
+  --font-display: "Archivo Expanded", "Archivo", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-condensed: "Archivo Condensed", "Archivo", sans-serif-condensed, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --text-display-xl: 800 96px/92px var(--font-display); /* Hero subject line. One per page, always written as a reply. */
+  --text-display-l: 800 64px/62px var(--font-display); /* Marketing section headlines and feature panels. */
+  --text-display-m: 800 40px/42px var(--font-display); /* Smaller headlines, deck titles, empty states. */
+  --text-display-s: 800 26px/30px var(--font-display); /* Page titles inside the product. The only display style in product UI. */
+  --text-heading-wide: 600 19px/24px var(--font-display); /* Card titles that need a voice: approval cards, feature cards. */
+  --text-heading: 600 18px/24px var(--font-sans); /* Thread subjects, dialog titles. */
+  --text-body-l: 400 19px/28px var(--font-sans); /* Marketing paragraphs and the reply under a hero subject line. */
+  --text-body: 400 15px/22px var(--font-sans); /* Default UI and email body text. */
+  --text-body-s: 400 13px/18px var(--font-sans); /* Row previews, helper text, table cells. */
+  --text-label: 600 12px/16px var(--font-sans); /* Field labels and nav group headings. Sentence case. */
+  --text-numeral: 900 72px/64px var(--font-condensed); /* Big numbers on marketing: reply times, counts. Never for words longer than 3 letters. */
+  --text-address: 500 13px/20px var(--font-mono); /* Every email address and domain. */
+  --text-meta: 400 12px/16px var(--font-mono); /* Timestamps (the punchline under every reply), run IDs, policy references. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 92px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 62px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+.display-m {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 42px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+.display-s {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+.heading-wide {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-l {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-s {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.numeral {
+  font-family: var(--font-condensed);
+  font-size: 72px;
+  line-height: 64px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.address {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url("fonts/ArchivoExpanded-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url("fonts/ArchivoExpanded-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/Archivo-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Condensed";
+  src: url("fonts/ArchivoCondensed-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("fonts/MartianMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}

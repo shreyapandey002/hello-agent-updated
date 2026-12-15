@@ -1,3 +1,4 @@
+import { MailboxLogo } from './mailbox/MailboxLogo';
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -8,10 +9,10 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-200">
-        <div className="text-center space-y-3">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
-          <p className="text-sm text-slate-400">Checking your session…</p>
+      <div className="mb-ui min-h-screen flex items-center justify-center bg-[var(--surface-200)] text-[var(--ink)]">
+        <div className="text-center space-y-(--space-3)">
+          <MailboxLogo mark />
+          <p className="mb-small text-[var(--ink-muted)]">Checking your session…</p>
         </div>
       </div>
     );
